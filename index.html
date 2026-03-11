@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,326 +7,338 @@
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #05080c;
-  --bg2: #0a0e14;
-  --bg3: #111720;
-  --bg4: #181f2a;
-  --border: #1e2a38;
+  --bg:      #05080c;
+  --bg2:     #0a0e14;
+  --bg3:     #111720;
+  --bg4:     #181f2a;
+  --border:  #1e2a38;
   --border2: #2a3a50;
-  --gold: #f5c842;
-  --gold2: #e8a800;
-  --gold-dim: rgba(245,200,66,0.12);
-  --green: #2dff9e;
-  --green-dim: rgba(45,255,158,0.1);
-  --red: #ff4d6d;
+  --gold:    #f5c842;
+  --gold2:   #e8a800;
+  --gold-dim:rgba(245,200,66,0.12);
+  --green:   #2dff9e;
+  --red:     #ff4d6d;
   --red-dim: rgba(255,77,109,0.1);
-  --blue: #4da6ff;
-  --teal: #00d4aa;
-  --text: #dce8f5;
-  --text2: #7a9bb5;
-  --text3: #3d5a75;
-  --ai: #a78bfa;
-  --ai2: #7c3aed;
-  --ai-dim: rgba(167,139,250,0.1);
+  --text:    #dce8f5;
+  --text2:   #7a9bb5;
+  --text3:   #3d5a75;
+  --ai:      #a78bfa;
+  --ai2:     #7c3aed;
+  --ai-dim:  rgba(167,139,250,0.1);
+  --tg:      #29b6f6;
+  --tg-dim:  rgba(41,182,246,0.1);
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Syne', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
 
-/* BG FX */
-.bg-fx {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+/* ── BG ── */
+.bg-fx{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-    radial-gradient(ellipse 60% 40% at 10% 10%, rgba(245,200,66,0.04) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 50% at 90% 90%, rgba(77,166,255,0.04) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(167,139,250,0.03) 0%, transparent 70%);
+    radial-gradient(ellipse 60% 40% at 10% 10%,rgba(245,200,66,0.05) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 90% 90%,rgba(41,182,246,0.04) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%,rgba(167,139,250,0.03) 0%,transparent 70%);
 }
-.grid-fx {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+.grid-fx{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:
-    linear-gradient(rgba(245,200,66,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245,200,66,0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(245,200,66,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,200,66,0.025) 1px,transparent 1px);
+  background-size:48px 48px;
 }
 
-.wrap { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; padding: 0 16px 80px; }
+/* ── LAYOUT ── */
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 16px 80px;}
 
-/* ─── LANGUAGE SELECTOR ─── */
-#langScreen {
-  min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 40px 20px;
-  animation: fadeIn 0.5s ease;
+/* ── LANG SCREEN ── */
+#langScreen{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:40px 20px;
+  animation:fadeIn .5s ease;
 }
-.lang-logo {
-  font-size: 48px; margin-bottom: 20px;
-  filter: drop-shadow(0 0 20px rgba(245,200,66,0.5));
-  animation: float 3s ease-in-out infinite;
+.lang-logo{
+  font-size:52px;margin-bottom:18px;
+  filter:drop-shadow(0 0 22px rgba(245,200,66,.5));
+  animation:floatY 3s ease-in-out infinite;
 }
-.lang-title {
-  font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 8px;
-  background: linear-gradient(135deg, var(--gold), #fff, var(--gold2));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  letter-spacing: -0.5px;
+.lang-title{
+  font-size:28px;font-weight:800;text-align:center;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--gold),#fff,var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-.5px;
 }
-.lang-sub { color: var(--text2); font-size: 14px; margin-bottom: 44px; text-align: center; }
-.lang-btns { display: flex; gap: 16px; }
-.lang-btn {
-  width: 160px; padding: 22px 16px;
-  background: var(--bg3); border: 1.5px solid var(--border2);
-  border-radius: 16px; cursor: pointer; transition: all 0.3s;
-  text-align: center; position: relative; overflow: hidden;
+.lang-sub{color:var(--text2);font-size:14px;margin-bottom:44px;text-align:center;}
+.lang-btns{display:flex;gap:16px;}
+.lang-btn{
+  width:160px;padding:22px 16px;
+  background:var(--bg3);border:1.5px solid var(--border2);
+  border-radius:16px;cursor:pointer;transition:all .3s;
+  text-align:center;position:relative;overflow:hidden;
 }
-.lang-btn::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, transparent, rgba(245,200,66,0.04));
-  opacity: 0; transition: opacity 0.3s;
-}
-.lang-btn:hover::before { opacity: 1; }
-.lang-btn:hover {
-  border-color: var(--gold); transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(245,200,66,0.15);
-}
-.lang-btn-flag { font-size: 36px; margin-bottom: 10px; display: block; }
-.lang-btn-name { font-size: 18px; font-weight: 700; color: var(--text); display: block; }
-.lang-btn-sub { font-size: 12px; color: var(--text2); margin-top: 3px; display: block; }
+.lang-btn:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 16px 40px rgba(245,200,66,.15);}
+.lang-btn-flag{font-size:36px;margin-bottom:10px;display:block;}
+.lang-btn-name{font-size:18px;font-weight:700;color:var(--text);display:block;}
+.lang-btn-sub{font-size:12px;color:var(--text2);margin-top:3px;display:block;}
 
-/* ─── MAIN APP ─── */
-#appScreen { display: none; padding-top: 28px; animation: fadeIn 0.5s ease; }
+/* ── APP SCREEN ── */
+#appScreen{display:none;padding-top:28px;animation:fadeIn .5s ease;}
 
-/* HEADER */
-.app-header { text-align: center; padding-bottom: 24px; }
-.app-badge {
-  display: inline-flex; align-items: center; gap: 7px;
-  background: var(--ai-dim); border: 1px solid rgba(167,139,250,0.3);
-  color: var(--ai); font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; letter-spacing: 2px; padding: 5px 14px;
-  border-radius: 20px; margin-bottom: 14px; text-transform: uppercase;
+/* ── LANG SWITCH ── */
+.lang-switch-btn{
+  position:fixed;top:16px;right:16px;z-index:100;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:20px;padding:6px 14px;
+  color:var(--text2);font-size:12px;font-family:'Syne',sans-serif;
+  cursor:pointer;transition:all .2s;
 }
-.pulse-dot { width:6px; height:6px; border-radius:50%; background:var(--ai); animation:pulse 1.5s infinite; box-shadow:0 0 8px var(--ai); }
-.app-title {
-  font-size: 26px; font-weight: 800; letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, var(--gold2) 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  line-height: 1.2; margin-bottom: 8px;
-}
-.app-sub { color: var(--text2); font-size: 13px; }
+.lang-switch-btn:hover{border-color:var(--gold);color:var(--gold);}
 
-/* LANG SWITCH */
-.lang-switch-btn {
-  position: fixed; top: 16px; right: 16px; z-index: 100;
-  background: var(--bg3); border: 1px solid var(--border2);
-  border-radius: 20px; padding: 6px 14px;
-  color: var(--text2); font-size: 12px; font-family: 'Syne', sans-serif;
-  cursor: pointer; transition: all 0.2s;
+/* ── HEADER ── */
+.app-header{text-align:center;padding-bottom:24px;}
+.app-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--ai-dim);border:1px solid rgba(167,139,250,.3);
+  color:var(--ai);font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:2px;padding:5px 14px;
+  border-radius:20px;margin-bottom:14px;text-transform:uppercase;
 }
-.lang-switch-btn:hover { border-color: var(--gold); color: var(--gold); }
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--ai);animation:pulse 1.5s infinite;box-shadow:0 0 8px var(--ai);}
+.app-title{
+  font-size:26px;font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(135deg,#fff 0%,var(--gold) 50%,var(--gold2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.2;margin-bottom:8px;
+}
+.app-sub{color:var(--text2);font-size:13px;}
 
-/* CARD */
-.card {
-  background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 16px; padding: 22px; margin-bottom: 14px;
-  position: relative; overflow: hidden;
-  animation: slideUp 0.5s ease both;
+/* ── CARD ── */
+.card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:16px;padding:22px;margin-bottom:14px;
+  position:relative;overflow:hidden;
+  animation:slideUp .5s ease both;
 }
-.card-line {
-  position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+.card-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.card-line.ai{background:linear-gradient(90deg,transparent,var(--ai),transparent);}
+.clabel{
+  display:flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;
 }
-.card-line.ai { background: linear-gradient(90deg, transparent, var(--ai), transparent); }
-.clabel {
-  display: flex; align-items: center; gap: 8px;
-  font-family: 'JetBrains Mono', monospace; font-size: 10px;
-  letter-spacing: 2px; color: var(--gold); text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.clabel-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold); flex-shrink:0; }
-.clabel.ai-lbl { color: var(--ai); }
-.clabel.ai-lbl .clabel-dot { background:var(--ai); box-shadow:0 0 8px var(--ai); }
+.clabel-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);flex-shrink:0;}
+.clabel.ai-lbl{color:var(--ai);}
+.clabel.ai-lbl .clabel-dot{background:var(--ai);box-shadow:0 0 8px var(--ai);}
 
-/* INPUT */
-.inp-wrap { position: relative; }
-.inp-sym {
-  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-  color: var(--gold); font-size: 20px; font-weight: 700;
-  font-family: 'JetBrains Mono', monospace; pointer-events: none;
+/* ── INPUT ── */
+.inp-wrap{position:relative;}
+.inp-sym{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:20px;font-weight:700;
+  font-family:'JetBrains Mono',monospace;pointer-events:none;
 }
-input[type=number] {
-  width: 100%; background: var(--bg2); border: 1.5px solid var(--border2);
-  border-radius: 12px; padding: 16px 16px 16px 40px;
-  color: var(--text); font-size: 26px; font-family: 'JetBrains Mono', monospace;
-  font-weight: 600; outline: none; transition: all 0.2s; -moz-appearance: textfield;
+input[type=number]{
+  width:100%;background:var(--bg2);border:1.5px solid var(--border2);
+  border-radius:12px;padding:16px 16px 16px 40px;
+  color:var(--text);font-size:26px;font-family:'JetBrains Mono',monospace;
+  font-weight:600;outline:none;transition:all .2s;-moz-appearance:textfield;
 }
 input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
-input[type=number]:focus {
-  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,200,66,0.1);
-  background: var(--bg4);
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;}
+input[type=number]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,200,66,.1);background:var(--bg4);}
+input[type=number]::placeholder{color:var(--text3);font-size:13px;font-family:'Syne',sans-serif;font-weight:400;}
+.err-msg{
+  display:none;margin-top:10px;padding:10px 14px;
+  background:var(--red-dim);border:1px solid rgba(255,77,109,.25);
+  border-radius:8px;color:var(--red);
+  font-size:13px;font-family:'JetBrains Mono',monospace;
 }
-input[type=number]::placeholder {
-  color: var(--text3); font-size: 13px; font-family: 'Syne', sans-serif; font-weight: 400;
-}
-.err-msg {
-  display: none; margin-top: 10px; padding: 10px 14px;
-  background: var(--red-dim); border: 1px solid rgba(255,77,109,0.25);
-  border-radius: 8px; color: var(--red);
-  font-size: 13px; font-family: 'JetBrains Mono', monospace;
-}
-.err-msg.show { display: block; animation: shake 0.3s ease; }
+.err-msg.show{display:block;animation:shake .3s ease;}
 
-/* STEP GRID */
-.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.sbtn {
-  background: var(--bg2); border: 1.5px solid var(--border2);
-  border-radius: 12px; padding: 14px 6px; cursor: pointer;
-  transition: all 0.2s; text-align: center;
-  font-family: 'JetBrains Mono', monospace;
+/* ── STEP GRID ── */
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.sbtn{
+  background:var(--bg2);border:1.5px solid var(--border2);
+  border-radius:12px;padding:14px 6px;cursor:pointer;
+  transition:all .2s;text-align:center;font-family:'JetBrains Mono',monospace;
 }
-.sbtn-num { display: block; font-size: 24px; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 3px; transition: color 0.2s; }
-.sbtn-lbl { font-size: 10px; color: var(--text2); letter-spacing: 1px; }
-.sbtn:hover { border-color: rgba(245,200,66,0.5); background: var(--gold-dim); }
-.sbtn:hover .sbtn-num { color: var(--gold); }
-.sbtn:hover .sbtn-lbl { color: var(--gold); }
-.sbtn.on { border-color: var(--gold); background: var(--gold-dim); box-shadow: 0 0 16px rgba(245,200,66,0.18); }
-.sbtn.on .sbtn-num { color: var(--gold); }
-.sbtn.on .sbtn-lbl { color: var(--gold); }
+.sbtn-num{display:block;font-size:24px;font-weight:700;color:var(--text);line-height:1;margin-bottom:3px;transition:color .2s;}
+.sbtn-lbl{font-size:10px;color:var(--text2);letter-spacing:1px;transition:color .2s;}
+.sbtn:hover{border-color:rgba(245,200,66,.5);background:var(--gold-dim);}
+.sbtn:hover .sbtn-num,.sbtn:hover .sbtn-lbl{color:var(--gold);}
+.sbtn.on{border-color:var(--gold);background:var(--gold-dim);box-shadow:0 0 16px rgba(245,200,66,.18);}
+.sbtn.on .sbtn-num,.sbtn.on .sbtn-lbl{color:var(--gold);}
 
-/* CALC BTN */
-.go-btn {
-  width: 100%; padding: 18px;
-  background: linear-gradient(135deg, #4a1a8a, var(--ai2), #6d28d9);
-  background-size: 200%; border: none; border-radius: 13px;
-  color: #fff; font-size: 15px; font-weight: 700; font-family: 'Syne', sans-serif;
-  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
-  transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
-  margin-top: 4px; position: relative; overflow: hidden;
+/* ── GO BUTTON ── */
+.go-btn{
+  width:100%;padding:18px;
+  background:linear-gradient(135deg,#4a1a8a,var(--ai2),#6d28d9);
+  border:none;border-radius:13px;
+  color:#fff;font-size:15px;font-weight:700;font-family:'Syne',sans-serif;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:4px;position:relative;overflow:hidden;
 }
-.go-btn::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-  opacity: 0; transition: opacity 0.3s;
-}
-.go-btn:hover::after { opacity: 1; }
-.go-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(124,58,237,0.5); background-position: right; }
-.go-btn:active { transform: translateY(0); }
-.go-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+.go-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity .3s;}
+.go-btn:hover::after{opacity:1;}
+.go-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,58,237,.5);}
+.go-btn:active{transform:translateY(0);}
+.go-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none;}
 
-/* STEP ROWS */
-#resultSection { display: none; }
-#resultSection.show { display: block; animation: slideUp 0.4s ease; }
-.step-row {
-  display: flex; align-items: center; gap: 14px;
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 12px; padding: 14px 18px; margin-bottom: 8px;
-  transition: all 0.25s; animation: slideIn 0.3s ease both;
+/* ── LOADING ── */
+#aiLoading{display:none;text-align:center;padding:20px 0;}
+#aiLoading.show{display:block;animation:fadeIn .3s ease;}
+.ai-loading-inner{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--ai-dim);border:1px solid rgba(167,139,250,.2);
+  border-radius:40px;padding:12px 22px;
+  color:var(--ai);font-family:'JetBrains Mono',monospace;font-size:12px;
 }
-.step-row:hover { border-color: var(--border2); background: var(--bg4); }
-.step-row.zero-row {
-  border-color: rgba(255,77,109,0.3); background: rgba(255,77,109,0.04);
-}
-.step-row.final { border-color: rgba(245,200,66,0.35); background: rgba(245,200,66,0.04); }
-.snum {
-  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-  background: var(--gold-dim); border: 1.5px solid rgba(245,200,66,0.3);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--gold);
-}
-.snum.red-n { background: var(--red-dim); border-color: rgba(255,77,109,0.3); color: var(--red); }
-.snum.final-n { background: rgba(245,200,66,0.2); border-color: var(--gold); }
-.sinfo { flex: 1; min-width: 0; }
-.sinfo-top { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text2); letter-spacing: 1px; margin-bottom: 4px; }
-.sinfo-amt { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--green); line-height: 1; }
-.sinfo-amt.red-amt { color: var(--red); font-size: 13px; margin-top: 2px; font-weight: 400; }
-.sinfo-taka { font-size: 13px; color: var(--text2); margin-left: 3px; }
-.sright { text-align: right; flex-shrink: 0; }
-.sright-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: 1px; margin-bottom: 2px; }
-.sright-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text2); }
+.spin{animation:spin 1s linear infinite;font-size:16px;}
 
-/* SUMMARY BAR */
-.sum-bar {
-  display: flex; background: linear-gradient(135deg, rgba(245,200,66,0.07), rgba(245,200,66,0.03));
-  border: 1px solid rgba(245,200,66,0.2); border-radius: 12px;
-  padding: 18px; margin: 10px 0 14px; gap: 0;
-}
-.sum-item { flex: 1; text-align: center; }
-.sum-item+.sum-item { border-left: 1px solid rgba(245,200,66,0.12); }
-.sum-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
-.sum-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--gold); }
+/* ── RESULT SECTION ── */
+#resultSection{display:none;}
 
-/* ─── AI ADVICE SECTION ─── */
-.ai-section {
-  background: var(--bg3); border: 1px solid var(--border); border-radius: 16px;
-  overflow: hidden; margin-top: 4px; animation: slideUp 0.5s ease both;
+/* ── STEP ROWS ── */
+.step-row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;margin-bottom:8px;
+  transition:all .25s;animation:slideIn .3s ease both;
 }
-.ai-header {
-  background: linear-gradient(135deg, rgba(167,139,250,0.12), rgba(124,58,237,0.08));
-  border-bottom: 1px solid rgba(167,139,250,0.15);
-  padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+.step-row:hover{border-color:var(--border2);background:var(--bg4);}
+.step-row.zero-row{border-color:rgba(255,77,109,.3);background:rgba(255,77,109,.04);}
+.step-row.final-row{border-color:rgba(245,200,66,.35);background:rgba(245,200,66,.04);}
+.snum{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:var(--gold-dim);border:1.5px solid rgba(245,200,66,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--gold);
 }
-.ai-avatar {
-  width: 46px; height: 46px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--ai2), #4f46e5);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px; flex-shrink: 0;
-  box-shadow: 0 0 16px rgba(124,58,237,0.4);
-  animation: breathe 3s ease-in-out infinite;
-}
-.ai-name { font-weight: 700; font-size: 15px; color: var(--text); }
-.ai-status { font-size: 11px; color: var(--ai); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
-.ai-online { display: inline-block; width: 6px; height: 6px; background: var(--green); border-radius: 50%; margin-right: 5px; animation: pulse 1.5s infinite; box-shadow: 0 0 6px var(--green); }
-/* AI ADVICE BODY */
-.ai-advice-body { padding: 20px; }
-.ai-advice-text {
-  font-family: 'Tiro Bangla', serif;
-  font-size: 15px; line-height: 2; color: var(--text);
-}
-.ai-advice-text strong, .ai-advice-text b { color: var(--gold); }
-.ai-advice-text em { color: var(--green); font-style: normal; }
-/* TYPING INDICATOR */
-.typing-dots { display: flex; gap: 5px; align-items: center; padding: 4px 0; }
-.typing-dots span {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--ai);
-  animation: typingBounce 1.2s infinite;
-}
-.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+.snum.red-n{background:var(--red-dim);border-color:rgba(255,77,109,.3);color:var(--red);}
+.snum.final-n{background:rgba(245,200,66,.2);border-color:var(--gold);}
+.sinfo{flex:1;min-width:0;}
+.sinfo-top{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:1px;margin-bottom:4px;}
+.sinfo-amt{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--green);line-height:1;}
+.sinfo-zero{color:var(--red);font-size:12px;margin-top:3px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;}
+.sinfo-taka{font-size:13px;color:var(--text2);margin-left:3px;}
+.sright{text-align:right;flex-shrink:0;}
+.sright-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px;margin-bottom:2px;}
+.sright-val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text2);}
 
-/* LOADING OVERLAY */
-#aiLoading {
-  display: none; text-align: center; padding: 24px;
+/* ── SUMMARY BAR ── */
+.sum-bar{
+  display:flex;
+  background:linear-gradient(135deg,rgba(245,200,66,.07),rgba(245,200,66,.03));
+  border:1px solid rgba(245,200,66,.2);border-radius:12px;
+  padding:18px;margin:10px 0 14px;
 }
-#aiLoading.show { display: block; animation: fadeIn 0.3s ease; }
-.ai-loading-inner {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--ai-dim); border: 1px solid rgba(167,139,250,0.2);
-  border-radius: 40px; padding: 12px 22px;
-  color: var(--ai); font-family: 'JetBrains Mono', monospace; font-size: 12px;
+.sum-item{flex:1;text-align:center;}
+.sum-item+.sum-item{border-left:1px solid rgba(245,200,66,.12);}
+.sum-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.sum-val{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--gold);}
+
+/* ── AI ADVICE ── */
+.ai-section{
+  background:var(--bg3);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;margin-bottom:14px;animation:slideUp .5s ease both;
 }
+.ai-header{
+  background:linear-gradient(135deg,rgba(167,139,250,.12),rgba(124,58,237,.08));
+  border-bottom:1px solid rgba(167,139,250,.15);
+  padding:16px 20px;display:flex;align-items:center;gap:12px;
+}
+.ai-avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--ai2),#4f46e5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  box-shadow:0 0 16px rgba(124,58,237,.4);
+  animation:breathe 3s ease-in-out infinite;
+}
+.ai-name-wrap{}
+.ai-bot-name{font-weight:700;font-size:15px;color:var(--text);}
+.ai-status{font-size:11px;color:var(--ai);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:2px;}
+.ai-online{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:5px;animation:pulse 1.5s infinite;box-shadow:0 0 6px var(--green);}
+.ai-body{padding:20px;}
+.typing-dots{display:flex;gap:5px;align-items:center;padding:4px 0;}
+.typing-dots span{width:8px;height:8px;border-radius:50%;background:var(--ai);animation:typingBounce 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+.ai-text{
+  font-size:15px;line-height:2;color:var(--text);
+  font-family:'Tiro Bangla',serif;
+}
+.ai-text strong,.ai-text b{color:var(--gold);}
+.ai-text em{color:var(--green);font-style:normal;}
 
-/* DIVIDER */
-hr { border: none; border-top: 1px solid var(--border); margin: 10px 0 16px; }
+/* ── LINK BUTTONS ── */
+.link-section{margin-top:4px;}
+.link-section-title{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--text3);letter-spacing:2px;text-transform:uppercase;
+  text-align:center;margin-bottom:12px;
+}
+.link-btns{display:flex;flex-direction:column;gap:10px;}
+.link-btn{
+  display:flex;align-items:center;gap:16px;padding:18px 20px;
+  border-radius:14px;text-decoration:none;transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.link-btn::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;}
+.link-btn:hover::before{opacity:1;}
+.link-btn:hover{transform:translateY(-2px);}
 
-@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-@keyframes slideUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-@keyframes slideIn { from { opacity:0; transform:translateX(-12px); } to { opacity:1; transform:translateX(0); } }
-@keyframes msgIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
-@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
-@keyframes breathe { 0%,100% { box-shadow:0 0 16px rgba(124,58,237,0.4); } 50% { box-shadow:0 0 28px rgba(124,58,237,0.7); } }
-@keyframes typingBounce { 0%,80%,100% { transform:translateY(0); opacity:0.4; } 40% { transform:translateY(-6px); opacity:1; } }
-@keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
+.link-btn-gold{
+  background:linear-gradient(135deg,rgba(245,200,66,.1),rgba(245,200,66,.04));
+  border:1.5px solid rgba(245,200,66,.3);
+}
+.link-btn-gold::before{background:linear-gradient(135deg,rgba(245,200,66,.08),transparent);}
+.link-btn-gold:hover{border-color:var(--gold);box-shadow:0 8px 28px rgba(245,200,66,.2);}
 
-@media (max-width: 400px) {
-  .step-grid { grid-template-columns: repeat(3,1fr); }
-  .lang-btns { flex-direction: column; align-items: center; }
-  .lang-btn { width: 200px; }
-  .app-title { font-size: 21px; }
+.link-btn-tg{
+  background:linear-gradient(135deg,rgba(41,182,246,.1),rgba(41,182,246,.04));
+  border:1.5px solid rgba(41,182,246,.25);
+}
+.link-btn-tg::before{background:linear-gradient(135deg,rgba(41,182,246,.08),transparent);}
+.link-btn-tg:hover{border-color:var(--tg);box-shadow:0 8px 28px rgba(41,182,246,.2);}
+
+.link-btn-icon{font-size:30px;flex-shrink:0;}
+.link-btn-info{flex:1;}
+.link-btn-title{font-size:15px;font-weight:700;margin-bottom:3px;}
+.link-btn-gold .link-btn-title{color:var(--gold);}
+.link-btn-tg .link-btn-title{color:var(--tg);}
+.link-btn-sub{font-size:12px;color:var(--text2);}
+.link-btn-arrow{font-size:20px;color:var(--text3);transition:all .25s;flex-shrink:0;}
+.link-btn-gold:hover .link-btn-arrow{color:var(--gold);transform:translate(3px,-3px);}
+.link-btn-tg:hover .link-btn-arrow{color:var(--tg);transform:translate(3px,-3px);}
+
+/* ── DIVIDER ── */
+hr{border:none;border-top:1px solid var(--border);margin:10px 0 16px;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes breathe{0%,100%{box-shadow:0 0 16px rgba(124,58,237,.4);}50%{box-shadow:0 0 28px rgba(124,58,237,.7);}}
+@keyframes typingBounce{0%,80%,100%{transform:translateY(0);opacity:.4;}40%{transform:translateY(-6px);opacity:1;}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+@media(max-width:400px){
+  .step-grid{grid-template-columns:repeat(3,1fr);}
+  .lang-btns{flex-direction:column;align-items:center;}
+  .lang-btn{width:200px;}
+  .app-title{font-size:21px;}
+  .sinfo-amt{font-size:20px;}
 }
 </style>
 </head>
@@ -334,11 +346,11 @@ hr { border: none; border-top: 1px solid var(--border); margin: 10px 0 16px; }
 <div class="bg-fx"></div>
 <div class="grid-fx"></div>
 
-<!-- ══════════════ LANGUAGE SCREEN ══════════════ -->
+<!-- ════════════ LANGUAGE SCREEN ════════════ -->
 <div id="langScreen">
   <div class="lang-logo">🤖</div>
   <div class="lang-title">AI Trading Assistant</div>
-  <p class="lang-sub">Choose your language / আপনার ভাষা বেছে নিন</p>
+  <p class="lang-sub">Choose your language &nbsp;/&nbsp; আপনার ভাষা বেছে নিন</p>
   <div class="lang-btns">
     <button class="lang-btn" onclick="setLang('en')">
       <span class="lang-btn-flag">🇬🇧</span>
@@ -353,139 +365,276 @@ hr { border: none; border-top: 1px solid var(--border); margin: 10px 0 16px; }
   </div>
 </div>
 
-<!-- ══════════════ APP SCREEN ══════════════ -->
-<button class="lang-switch-btn" id="langSwitchBtn" onclick="switchLang()" style="display:none">🌐 <span id="langSwitchTxt"></span></button>
+<!-- ════════════ LANG SWITCH BTN ════════════ -->
+<button class="lang-switch-btn" id="langSwitchBtn" onclick="switchLang()" style="display:none">
+  🌐 <span id="langSwitchTxt"></span>
+</button>
 
+<!-- ════════════ APP SCREEN ════════════ -->
 <div class="wrap" id="appScreen">
 
+  <!-- Header -->
   <div class="app-header">
-    <div class="app-badge"><span class="pulse-dot"></span> <span data-en="AI POWERED" data-bn="এআই পাওয়ার্ড">AI POWERED</span></div>
-    <div class="app-title" data-en="Smart Money Management" data-bn="স্মার্ট মানি ম্যানেজমেন্ট">Smart Money Management</div>
-    <div class="app-sub" data-en="Martingale ×2 — Minimum profit recovery system" data-bn="মার্টিনগেল ×২ — অল্প লাভেই সব লস রিকভারি সিস্টেম">Martingale ×2 — Minimum profit recovery system</div>
+    <div class="app-badge">
+      <span class="pulse-dot"></span>
+      <span id="lbl-badge">AI POWERED</span>
+    </div>
+    <div class="app-title" id="lbl-title">Smart Money Management</div>
+    <div class="app-sub" id="lbl-sub">Martingale ×2 — Minimum profit recovery system</div>
   </div>
 
-  <!-- Capital Card -->
-  <div class="card" style="animation-delay:0.1s">
+  <!-- Step 01: Capital -->
+  <div class="card" style="animation-delay:.1s">
     <div class="card-line"></div>
-    <div class="clabel"><span class="clabel-dot"></span><span data-en="STEP 01 — YOUR CAPITAL" data-bn="ধাপ ০১ — আপনার মূলধন">STEP 01 — YOUR CAPITAL</span></div>
+    <div class="clabel">
+      <span class="clabel-dot"></span>
+      <span id="lbl-step1">STEP 01 — YOUR CAPITAL</span>
+    </div>
     <div class="inp-wrap">
       <span class="inp-sym">৳</span>
-      <input type="number" id="capitalInput" min="1"
-        data-en-ph="How much money do you want to trade with?"
-        data-bn-ph="আপনি কত টাকা দিয়ে ট্রেড করতে চান?" />
+      <input type="number" id="capitalInput" min="1" />
     </div>
-    <div class="err-msg" id="errMsg" data-en="⚠ Please enter a valid amount" data-bn="⚠ সঠিক পরিমাণ লিখুন">⚠ Please enter a valid amount</div>
+    <div class="err-msg" id="errMsg"></div>
   </div>
 
-  <!-- Steps Card -->
-  <div class="card" style="animation-delay:0.2s">
+  <!-- Step 02: Select Steps -->
+  <div class="card" style="animation-delay:.2s">
     <div class="card-line"></div>
-    <div class="clabel"><span class="clabel-dot"></span><span data-en="STEP 02 — SELECT STEPS" data-bn="ধাপ ০২ — স্টেপ বেছে নিন">STEP 02 — SELECT STEPS</span></div>
+    <div class="clabel">
+      <span class="clabel-dot"></span>
+      <span id="lbl-step2">STEP 02 — SELECT STEPS</span>
+    </div>
     <div class="step-grid" id="stepGrid"></div>
   </div>
 
+  <!-- Analyze Button -->
   <button class="go-btn" id="goBtn" onclick="calculate()" disabled>
     <span style="font-size:18px">🤖</span>
-    <span data-en="ANALYZE WITH AI" data-bn="এআই দিয়ে বিশ্লেষণ করুন">ANALYZE WITH AI</span>
+    <span id="lbl-gobtn">ANALYZE WITH AI</span>
   </button>
 
-  <!-- Loading -->
+  <!-- AI Loading -->
   <div id="aiLoading">
     <div class="ai-loading-inner">
-      <span>🤖</span>
-      <span data-en="AI is calculating your plan..." data-bn="এআই আপনার প্ল্যান তৈরি করছে...">AI is calculating your plan...</span>
+      <span class="spin">⚙️</span>
+      <span id="lbl-loading">AI is calculating your plan...</span>
     </div>
   </div>
 
-  <!-- Results -->
+  <!-- ── RESULT SECTION ── -->
   <div id="resultSection">
-    <div class="card" style="margin-top:16px; animation-delay:0s">
+
+    <!-- Trade Plan Card -->
+    <div class="card" style="margin-top:16px;animation-delay:0s">
       <div class="card-line ai"></div>
       <div class="clabel ai-lbl">
         <span class="clabel-dot"></span>
-        <span data-en="YOUR AI TRADE PLAN" data-bn="আপনার এআই ট্রেড প্ল্যান">YOUR AI TRADE PLAN</span>
+        <span id="lbl-planhead">YOUR AI TRADE PLAN</span>
       </div>
       <div id="stepsContainer"></div>
       <hr>
       <div class="sum-bar">
         <div class="sum-item">
-          <div class="sum-lbl" data-en="CAPITAL" data-bn="মূলধন">CAPITAL</div>
+          <div class="sum-lbl" id="lbl-scap">CAPITAL</div>
           <div class="sum-val" id="sumCap">—</div>
         </div>
         <div class="sum-item">
-          <div class="sum-lbl" data-en="STEPS" data-bn="স্টেপ">STEPS</div>
+          <div class="sum-lbl" id="lbl-ssteps">STEPS</div>
           <div class="sum-val" id="sumSteps">—</div>
         </div>
         <div class="sum-item">
-          <div class="sum-lbl" data-en="MULTIPLY" data-bn="গুণক">MULTIPLY</div>
+          <div class="sum-lbl" id="lbl-smul">MULTIPLY</div>
           <div class="sum-val">×2</div>
         </div>
         <div class="sum-item">
-          <div class="sum-lbl" data-en="MAX RISK" data-bn="সর্বোচ্চ ঝুঁকি">MAX RISK</div>
+          <div class="sum-lbl" id="lbl-srisk">MAX RISK</div>
           <div class="sum-val" id="sumRisk">—</div>
         </div>
       </div>
     </div>
 
-    <!-- AI ADVICE -->
+    <!-- AI Advice Card -->
     <div class="ai-section">
       <div class="ai-header">
         <div class="ai-avatar">🤖</div>
-        <div>
-          <div class="ai-name">TradeBot AI</div>
-          <div class="ai-status"><span class="ai-online"></span><span data-en="Analyzing your plan..." data-bn="আপনার প্ল্যান বিশ্লেষণ করছে...">Analyzing your plan...</span></div>
+        <div class="ai-name-wrap">
+          <div class="ai-bot-name">TradeBot AI</div>
+          <div class="ai-status">
+            <span class="ai-online"></span>
+            <span id="lbl-aistatus">Analyzing your plan...</span>
+          </div>
         </div>
       </div>
-      <div class="ai-advice-body">
-        <div id="aiTyping" style="display:none"><div class="typing-dots"><span></span><span></span><span></span></div></div>
-        <div class="ai-advice-text" id="aiAdviceText"></div>
+      <div class="ai-body">
+        <div id="aiTyping"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+        <div class="ai-text" id="aiText"></div>
       </div>
     </div>
 
+  </div><!-- /resultSection -->
+
+  <!-- ── LINK BUTTONS (always visible after lang select) ── -->
+  <div class="link-section" id="linkSection" style="display:none">
+    <div class="link-section-title" id="lbl-links">QUICK LINKS</div>
+    <div class="link-btns">
+
+      <!-- System Login -->
+      <a href="
+" target="_blank" class="link-btn link-btn-gold" id="loginLink">
+        <span class="link-btn-icon">🔐</span>
+        <div class="link-btn-info">
+          <div class="link-btn-title" id="lbl-login-title">System Login</div>
+          <div class="link-btn-sub" id="lbl-login-sub">Open trading platform</div>
+        </div>
+        <span class="link-btn-arrow">↗</span>
+      </a>
+
+      <!-- Telegram Group -->
+      <a href="
+" target="_blank" class="link-btn link-btn-tg" id="tgLink">
+        <span class="link-btn-icon">✈️</span>
+        <div class="link-btn-info">
+          <div class="link-btn-title" id="lbl-tg-title">Telegram Group</div>
+          <div class="link-btn-sub" id="lbl-tg-sub">Join our community</div>
+        </div>
+        <span class="link-btn-arrow">↗</span>
+      </a>
+
+    </div>
   </div>
-</div>
+
+</div><!-- /wrap -->
 
 <script>
-// ══════════════════════════════════════
-// LANGUAGE SYSTEM
-// ══════════════════════════════════════
-let lang = 'en';
+// ════════════════════════════════════════════
+// TRANSLATIONS
+// ════════════════════════════════════════════
+const TR = {
+  en: {
+    badge:        'AI POWERED',
+    title:        'Smart Money Management',
+    sub:          'Martingale ×2 — Minimum profit recovery system',
+    step1:        'STEP 01 — YOUR CAPITAL',
+    step2:        'STEP 02 — SELECT STEPS',
+    placeholder:  'How much money do you want to trade with?',
+    err:          '⚠ Please enter a valid amount',
+    gobtn:        'ANALYZE WITH AI',
+    loading:      'AI is calculating your plan...',
+    planhead:     'YOUR AI TRADE PLAN',
+    scap:         'CAPITAL',
+    ssteps:       'STEPS',
+    smul:         'MULTIPLY',
+    srisk:        'MAX RISK',
+    aistatus:     'Analyzing your plan...',
+    aiReady:      'Ready',
+    links:        'QUICK LINKS',
+    loginTitle:   'System Login',
+    loginSub:     'Open trading platform',
+    tgTitle:      'Telegram Group',
+    tgSub:        'Join our community',
+    switchLbl:    'বাংলা',
+    stepLbl:      'STEP',
+    firstTrade:   'First trade',
+    recoverPrev:  (n) => `Recover ${n} previous loss${n>1?'es':''}`,
+    totalRisk:    'TOTAL RISK',
+    zeroWarn:     'Balance too low for this step',
+    fallback:     '🤝 Checked your plan!\n\n✅ <strong>How it works:</strong> With Martingale ×2, winning any step recovers all previous losses plus a small profit.\n\n⚠️ <strong>Be careful:</strong> The last step carries the most weight — trade it wisely.\n\n💡 <strong>Key tip:</strong> Always trade with a calm, clear head. Never rush or overtrade. 💪',
+  },
+  bn: {
+    badge:        'এআই পাওয়ার্ড',
+    title:        'স্মার্ট মানি ম্যানেজমেন্ট',
+    sub:          'মার্টিনগেল ×২ — অল্প লাভেই সব লস রিকভারি সিস্টেম',
+    step1:        'ধাপ ০১ — আপনার মূলধন',
+    step2:        'ধাপ ০২ — স্টেপ বেছে নিন',
+    placeholder:  'আপনি কত টাকা দিয়ে ট্রেড করতে চান?',
+    err:          '⚠ সঠিক পরিমাণ লিখুন',
+    gobtn:        'এআই দিয়ে বিশ্লেষণ করুন',
+    loading:      'এআই আপনার প্ল্যান তৈরি করছে...',
+    planhead:     'আপনার এআই ট্রেড প্ল্যান',
+    scap:         'মূলধন',
+    ssteps:       'স্টেপ',
+    smul:         'গুণক',
+    srisk:        'সর্বোচ্চ ঝুঁকি',
+    aistatus:     'আপনার প্ল্যান বিশ্লেষণ করছে...',
+    aiReady:      'প্রস্তুত',
+    links:        'দ্রুত লিংক',
+    loginTitle:   'সিস্টেম লগিন',
+    loginSub:     'ট্রেডিং প্ল্যাটফর্ম খুলুন',
+    tgTitle:      'টেলিগ্রাম গ্রুপ',
+    tgSub:        'আমাদের গ্রুপে যোগ দিন',
+    switchLbl:    'English',
+    stepLbl:      'স্টেপ',
+    firstTrade:   'প্রথম ট্রেড',
+    recoverPrev:  (n) => `আগের ${n}টি লস রিকভার`,
+    totalRisk:    'মোট ঝুঁকি',
+    zeroWarn:     'এই স্টেপের জন্য ব্যালেন্স খুব কম',
+    fallback:     '🤝 আপনার প্ল্যান দেখলাম!\n\n✅ <strong>কীভাবে কাজ করে:</strong> মার্টিনগেল ×২ সিস্টেমে যেকোনো স্টেপ জিতলেই আগের সব লস ফিরে আসে এবং সামান্য লাভ থাকে।\n\n⚠️ <strong>সতর্কতা:</strong> শেষ স্টেপে সবচেয়ে বেশি টাকা থাকে — এখানে মাথা ঠান্ডা রাখুন।\n\n💡 <strong>গুরুত্বপূর্ণ টিপস:</strong> ঠান্ডা মাথায় ট্রেড করুন। তাড়াহুড়ো করবেন না। 💪',
+  }
+};
 
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let lang = 'en';
+let selSteps = null;
+let lastCapital = 0;
+
+// ════════════════════════════════════════════
+// LANGUAGE SETUP
+// ════════════════════════════════════════════
 function setLang(l) {
   lang = l;
   document.getElementById('langScreen').style.display = 'none';
   document.getElementById('appScreen').style.display = 'block';
   document.getElementById('langSwitchBtn').style.display = 'block';
-  document.getElementById('langSwitchTxt').textContent = l === 'en' ? 'বাংলা' : 'English';
+  document.getElementById('linkSection').style.display = 'block';
   applyLang();
   buildStepBtns();
 }
 
 function switchLang() {
   lang = lang === 'en' ? 'bn' : 'en';
-  document.getElementById('langSwitchTxt').textContent = lang === 'en' ? 'বাংলা' : 'English';
   applyLang();
+  // Rebuild step buttons with new label
+  buildStepBtns();
+  // Re-select if previously selected
+  if (selSteps) {
+    document.getElementById('sb' + selSteps)?.classList.add('on');
+  }
+  // Re-render result rows if visible
+  if (document.getElementById('resultSection').style.display !== 'none' && lastCapital > 0 && selSteps) {
+    renderRows(calcSteps(lastCapital, selSteps));
+  }
 }
-
-function t(en, bn) { return lang === 'en' ? en : bn; }
 
 function applyLang() {
-  document.querySelectorAll('[data-en]').forEach(el => {
-    el.textContent = lang === 'en' ? el.dataset.en : el.dataset.bn;
-  });
-  document.querySelectorAll('[data-en-ph]').forEach(el => {
-    el.placeholder = lang === 'en' ? el.dataset.enPh : el.dataset.bnPh;
-  });
-  document.querySelectorAll('.sbtn-lbl').forEach(el => {
-    el.textContent = lang === 'en' ? 'STEP' : 'স্টেপ';
-  });
+  const T = TR[lang];
+  document.getElementById('langSwitchTxt').textContent = T.switchLbl;
+  document.getElementById('lbl-badge').textContent    = T.badge;
+  document.getElementById('lbl-title').textContent    = T.title;
+  document.getElementById('lbl-sub').textContent      = T.sub;
+  document.getElementById('lbl-step1').textContent    = T.step1;
+  document.getElementById('lbl-step2').textContent    = T.step2;
+  document.getElementById('capitalInput').placeholder = T.placeholder;
+  document.getElementById('errMsg').textContent       = T.err;
+  document.getElementById('lbl-gobtn').textContent    = T.gobtn;
+  document.getElementById('lbl-loading').textContent  = T.loading;
+  document.getElementById('lbl-planhead').textContent = T.planhead;
+  document.getElementById('lbl-scap').textContent     = T.scap;
+  document.getElementById('lbl-ssteps').textContent   = T.ssteps;
+  document.getElementById('lbl-smul').textContent     = T.smul;
+  document.getElementById('lbl-srisk').textContent    = T.srisk;
+  document.getElementById('lbl-aistatus').textContent = T.aistatus;
+  document.getElementById('lbl-links').textContent    = T.links;
+  document.getElementById('lbl-login-title').textContent = T.loginTitle;
+  document.getElementById('lbl-login-sub').textContent   = T.loginSub;
+  document.getElementById('lbl-tg-title').textContent    = T.tgTitle;
+  document.getElementById('lbl-tg-sub').textContent      = T.tgSub;
 }
 
-// ══════════════════════════════════════
+// ════════════════════════════════════════════
 // STEP BUTTONS
-// ══════════════════════════════════════
-let selSteps = null;
-
+// ════════════════════════════════════════════
 function buildStepBtns() {
   const grid = document.getElementById('stepGrid');
   grid.innerHTML = '';
@@ -493,7 +642,7 @@ function buildStepBtns() {
     const b = document.createElement('button');
     b.className = 'sbtn';
     b.id = 'sb' + i;
-    b.innerHTML = `<span class="sbtn-num">${i}</span><span class="sbtn-lbl">${t('STEP','স্টেপ')}</span>`;
+    b.innerHTML = `<span class="sbtn-num">${i}</span><span class="sbtn-lbl">${TR[lang].stepLbl}</span>`;
     b.onclick = () => selectStep(i);
     grid.appendChild(b);
   }
@@ -510,15 +659,16 @@ document.getElementById('capitalInput').addEventListener('input', checkReady);
 
 function checkReady() {
   const v = parseFloat(document.getElementById('capitalInput').value);
-  document.getElementById('goBtn').disabled = !(v > 0 && selSteps);
-  document.getElementById('errMsg').classList.remove('show');
+  const ok = v > 0 && selSteps !== null;
+  document.getElementById('goBtn').disabled = !ok;
+  document.getElementById('errMsg').style.display = 'none';
 }
 
-// ══════════════════════════════════════
-// MARTINGALE CALCULATION (×2)
-// ══════════════════════════════════════
+// ════════════════════════════════════════════
+// CALCULATION  (Martingale ×2)
+// sum = base × (2^n − 1)  →  base = capital / (2^n − 1)
+// ════════════════════════════════════════════
 function calcSteps(capital, n) {
-  // sum of 2^0 + 2^1 + ... + 2^(n-1) = 2^n - 1
   const base = capital / (Math.pow(2, n) - 1);
   const steps = [];
   let cum = 0;
@@ -531,123 +681,125 @@ function calcSteps(capital, n) {
   return steps;
 }
 
-// ══════════════════════════════════════
+// ════════════════════════════════════════════
 // RENDER STEP ROWS
-// ══════════════════════════════════════
+// ════════════════════════════════════════════
 function renderRows(steps) {
+  const T = TR[lang];
   const c = document.getElementById('stepsContainer');
   c.innerHTML = '';
   steps.forEach((s, i) => {
     const isLast = i === steps.length - 1;
     const isZero = s.amount === 0;
+
     const row = document.createElement('div');
-    row.className = 'step-row' + (isZero ? ' zero-row' : isLast ? ' final' : '');
+    row.className = 'step-row' + (isZero ? ' zero-row' : isLast ? ' final-row' : '');
     row.style.animationDelay = (i * 0.07) + 's';
 
-    const prevNote = i === 0
-      ? t('First trade', 'প্রথম ট্রেড')
-      : t(`Recover ${i} previous loss`, `আগের ${i}টি লস রিকভার`);
+    const note = i === 0 ? T.firstTrade : T.recoverPrev(i);
 
-    let amtHtml;
-    if (isZero) {
-      amtHtml = `<div class="sinfo-amt red-amt">⚠ ${t('Balance too low for this step', 'এই স্টেপের জন্য ব্যালেন্স খুব কম')}</div>`;
-    } else {
-      amtHtml = `<div><span class="sinfo-amt">${s.amount.toLocaleString()}</span><span class="sinfo-taka">৳</span></div>`;
-    }
+    const amtHtml = isZero
+      ? `<div class="sinfo-zero">⚠ ${T.zeroWarn}</div>`
+      : `<div><span class="sinfo-amt">${s.amount.toLocaleString()}</span><span class="sinfo-taka">৳</span></div>`;
 
     row.innerHTML =
-      `<div class="snum${isZero?' red-n':isLast?' final-n':''}">${s.step}</div>` +
-      `<div class="sinfo">
-        <div class="sinfo-top">${t('STEP','STEP')} ${s.step} · ${prevNote}</div>
-        ${amtHtml}
-      </div>` +
-      `<div class="sright">
-        <div class="sright-lbl">${t('TOTAL RISK','মোট ঝুঁকি')}</div>
-        <div class="sright-val">${s.cumulative.toLocaleString()} ৳</div>
-      </div>`;
+      `<div class="snum${isZero?' red-n':isLast?' final-n':''}">${s.step}</div>
+       <div class="sinfo">
+         <div class="sinfo-top">STEP ${s.step} · ${note}</div>
+         ${amtHtml}
+       </div>
+       <div class="sright">
+         <div class="sright-lbl">${T.totalRisk}</div>
+         <div class="sright-val">${s.cumulative.toLocaleString()} ৳</div>
+       </div>`;
     c.appendChild(row);
   });
 }
 
-// ══════════════════════════════════════
+// ════════════════════════════════════════════
 // CALCULATE + AI ADVICE
-// ══════════════════════════════════════
+// ════════════════════════════════════════════
 async function calculate() {
   const capital = parseFloat(document.getElementById('capitalInput').value);
   if (!capital || capital <= 0 || !selSteps) {
-    document.getElementById('errMsg').classList.add('show'); return;
+    document.getElementById('errMsg').style.display = 'block';
+    document.getElementById('errMsg').classList.add('show');
+    return;
   }
-  const n = selSteps;
-  const steps = calcSteps(capital, n);
 
+  const T  = TR[lang];
+  const n  = selSteps;
+  lastCapital = capital;
+  const steps = calcSteps(capital, n);
+  const hasZeros = steps.some(s => s.amount === 0);
+
+  // Show result section
+  const rs = document.getElementById('resultSection');
+  rs.style.display = 'block';
+
+  // Render step rows
   renderRows(steps);
 
-  const hasZeros = steps.some(s => s.amount === 0);
-  document.getElementById('sumCap').textContent = Math.floor(capital).toLocaleString() + ' ৳';
+  // Summary
+  document.getElementById('sumCap').textContent   = Math.floor(capital).toLocaleString() + ' ৳';
   document.getElementById('sumSteps').textContent = n;
-  document.getElementById('sumRisk').textContent = steps[n - 1].cumulative.toLocaleString() + ' ৳';
+  document.getElementById('sumRisk').textContent  = steps[n-1].cumulative.toLocaleString() + ' ৳';
 
-  document.getElementById('resultSection').style.display = 'block';
-  document.getElementById('aiLoading').classList.add('show');
+  // UI state
   document.getElementById('goBtn').disabled = true;
-
-  // Show typing
+  document.getElementById('aiLoading').classList.add('show');
   document.getElementById('aiTyping').style.display = 'block';
-  document.getElementById('aiAdviceText').innerHTML = '';
+  document.getElementById('aiText').innerHTML = '';
+  document.getElementById('lbl-aistatus').textContent = T.aistatus;
 
-  const stepList = steps.map(s => `Step ${s.step}: ${s.amount}৳`).join(', ');
+  // Build prompt
+  const stepList  = steps.map(s => `Step ${s.step}: ${s.amount}৳`).join(', ');
+  const zeroExtra = hasZeros
+    ? (lang === 'bn'
+        ? '⚠️ কিছু স্টেপে ০ টাকা আসছে কারণ ব্যালেন্স খুব কম — এটা স্পষ্টভাবে বলো এবং আরো বেশি মূলধন নিয়ে ট্রেড করতে বলো।'
+        : '⚠️ Some steps show 0৳ because the balance is too low — mention this clearly and tell the user to use a larger capital.')
+    : '';
 
-  const zeroNote = hasZeros ? (lang === 'bn'
-    ? `⚠️ গুরুত্বপূর্ণ: কিছু স্টেপে ০ টাকা এসেছে কারণ ব্যালেন্স খুব কম। অবশ্যই বলো যে আরো বেশি টাকা নিয়ে ট্রেড করতে।`
-    : `⚠️ Important: Some steps show 0৳ because the balance is too low. Clearly tell the user to use a larger capital amount.`) : '';
+  const sys = lang === 'bn'
+    ? 'তুমি একজন বন্ধুর মতো, উষ্ণ ও আন্তরিক AI ট্রেডিং অ্যাসিস্ট্যান্ট। সহজ বাংলায় বলো, ইমোজি ব্যবহার করো। কঠিন ভাষা পরিহার করো।'
+    : 'You are a warm, friendly AI trading assistant. Speak in simple English with emojis. Be genuine, not robotic or overly formal.';
 
-  const sysPrompt = lang === 'bn'
-    ? `তুমি একজন বন্ধুর মতো, উষ্ণ ও আন্তরিক AI ট্রেডিং অ্যাসিস্ট্যান্ট। সহজ বাংলায় বলো, ইমোজি ব্যবহার করো। বন্ধুর মতো পরামর্শ দাও, কঠিন ভাষা ব্যবহার করো না।`
-    : `You are a warm, friendly AI trading assistant. Speak simply, use emojis. Give advice like a genuine friend — not formal, not robotic.`;
-
-  const userMsg = lang === 'bn'
-    ? `আমার মোট টাকা ${Math.floor(capital)}৳। ${n} স্টেপ। মার্টিনগেল ×২ প্ল্যান: ${stepList}। ${zeroNote}
-এই প্ল্যান নিয়ে ৩-৪টি পয়েন্টে বলো: কীভাবে কাজ করে, কেন ভালো, সতর্কতা, এবং একটি টিপস। ইমোজি দিয়ে সুন্দরভাবে বলো।`
-    : `My capital is ${Math.floor(capital)}৳. ${n} steps. Martingale ×2 plan: ${stepList}. ${zeroNote}
-In 3-4 bullet points: how it works, why ×2 is smart, which step to be careful about, one key tip. Use emojis, keep it friendly.`;
+  const msg = lang === 'bn'
+    ? `আমার মূলধন ${Math.floor(capital)}৳, ${n} স্টেপ, মার্টিনগেল ×২ প্ল্যান: ${stepList}। ${zeroExtra}\n৩-৪টি পয়েন্টে বলো: কীভাবে কাজ করে, কেন ×২ ভালো, কোন স্টেপে সতর্ক থাকতে হবে, এবং একটি টিপস।`
+    : `My capital is ${Math.floor(capital)}৳, ${n} steps, Martingale ×2 plan: ${stepList}. ${zeroExtra}\nIn 3-4 bullet points: how it works, why ×2 is smart, which step needs most caution, one key tip.`;
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res  = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
+        model:      'claude-sonnet-4-20250514',
         max_tokens: 1000,
-        system: sysPrompt,
-        messages: [{ role: 'user', content: userMsg }]
+        system:     sys,
+        messages:   [{ role: 'user', content: msg }]
       })
     });
-    const data = await res.json();
-    const reply = data.content?.map(c => c.text || '').join('') || fallback();
-    showAdvice(reply);
-  } catch (e) {
-    showAdvice(fallback());
+    const data  = await res.json();
+    const reply = data.content?.map(c => c.text || '').join('') || T.fallback;
+    displayAdvice(reply);
+  } catch {
+    displayAdvice(T.fallback);
   }
 
-  document.getElementById('aiTyping').style.display = 'none';
+  // Restore UI
   document.getElementById('aiLoading').classList.remove('show');
   document.getElementById('goBtn').disabled = false;
-  setTimeout(() => document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  document.getElementById('lbl-aistatus').textContent = TR[lang].aiReady;
+
+  setTimeout(() => rs.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
 }
 
-function fallback() {
-  return lang === 'bn'
-    ? '🤝 আপনার প্ল্যান দেখলাম!\n\n✅ মার্টিনগেল ×২ সিস্টেমে যেকোনো স্টেপ জিতলেই আগের সব লস ফিরে আসে।\n\n⚠️ শেষ স্টেপে সবচেয়ে সতর্ক থাকুন — এখানে সব থাকে।\n\n💡 ঠান্ডা মাথায় ট্রেড করুন, তাড়াহুড়ো করবেন না। 💪'
-    : '🤝 Checked your plan!\n\n✅ With Martingale ×2, any winning step recovers all previous losses.\n\n⚠️ Be most careful at the final step — everything depends on it.\n\n💡 Trade with a calm head, never rush. 💪';
-}
-
-function showAdvice(text) {
+function displayAdvice(text) {
   document.getElementById('aiTyping').style.display = 'none';
-  const formatted = text
+  document.getElementById('aiText').innerHTML = text
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/\n/g, '<br>');
-  document.getElementById('aiAdviceText').innerHTML = formatted;
+    .replace(/\*(.*?)\*/g,     '<em>$1</em>')
+    .replace(/\n/g,            '<br>');
 }
 </script>
 </body>
