@@ -478,24 +478,22 @@ hr{border:none;border-top:1px solid var(--border);margin:10px 0 16px;}
     <div class="link-section-title" id="lbl-links">QUICK LINKS</div>
     <div class="link-btns">
 
-      <!-- System Login -->
-      <a href="
-" target="_blank" class="link-btn link-btn-gold" id="loginLink">
+      <!-- HGNIC Register -->
+      <a href="https://hgnice.cc/#/register?invitationCode=41641354536" target="_blank" class="link-btn link-btn-gold" id="loginLink">
         <span class="link-btn-icon">🔐</span>
         <div class="link-btn-info">
-          <div class="link-btn-title" id="lbl-login-title">System Login</div>
-          <div class="link-btn-sub" id="lbl-login-sub">Open trading platform</div>
+          <div class="link-btn-title" id="lbl-login-title">Open New Account</div>
+          <div class="link-btn-sub" id="lbl-login-sub">Register on HGNIC platform</div>
         </div>
         <span class="link-btn-arrow">↗</span>
       </a>
 
       <!-- Telegram Group -->
-      <a href="
-" target="_blank" class="link-btn link-btn-tg" id="tgLink">
+      <a href="https://t.me/HGNICEVIP" target="_blank" class="link-btn link-btn-tg" id="tgLink">
         <span class="link-btn-icon">✈️</span>
         <div class="link-btn-info">
           <div class="link-btn-title" id="lbl-tg-title">Telegram Group</div>
-          <div class="link-btn-sub" id="lbl-tg-sub">Join our community</div>
+          <div class="link-btn-sub" id="lbl-tg-sub">Join HGNICE VIP community</div>
         </div>
         <span class="link-btn-arrow">↗</span>
       </a>
@@ -528,10 +526,10 @@ const TR = {
     aistatus:     'Analyzing your plan...',
     aiReady:      'Ready',
     links:        'QUICK LINKS',
-    loginTitle:   'System Login',
-    loginSub:     'Open trading platform',
+    loginTitle:   'Open New Account',
+    loginSub:     'Register on HGNIC platform',
     tgTitle:      'Telegram Group',
-    tgSub:        'Join our community',
+    tgSub:        'Join HGNICE VIP community',
     switchLbl:    'বাংলা',
     stepLbl:      'STEP',
     firstTrade:   'First trade',
@@ -558,10 +556,10 @@ const TR = {
     aistatus:     'আপনার প্ল্যান বিশ্লেষণ করছে...',
     aiReady:      'প্রস্তুত',
     links:        'দ্রুত লিংক',
-    loginTitle:   'সিস্টেম লগিন',
-    loginSub:     'ট্রেডিং প্ল্যাটফর্ম খুলুন',
+    loginTitle:   'HGNIC নতুন একাউন্ট খুলুন',
+    loginSub:     'HGNIC প্ল্যাটফর্মে রেজিস্ট্রেশন করুন',
     tgTitle:      'টেলিগ্রাম গ্রুপ',
-    tgSub:        'আমাদের গ্রুপে যোগ দিন',
+    tgSub:        'HGNICE VIP গ্রুপে যোগ দিন',
     switchLbl:    'English',
     stepLbl:      'স্টেপ',
     firstTrade:   'প্রথম ট্রেড',
@@ -595,13 +593,10 @@ function setLang(l) {
 function switchLang() {
   lang = lang === 'en' ? 'bn' : 'en';
   applyLang();
-  // Rebuild step buttons with new label
   buildStepBtns();
-  // Re-select if previously selected
   if (selSteps) {
     document.getElementById('sb' + selSteps)?.classList.add('on');
   }
-  // Re-render result rows if visible
   if (document.getElementById('resultSection').style.display !== 'none' && lastCapital > 0 && selSteps) {
     renderRows(calcSteps(lastCapital, selSteps));
   }
@@ -609,27 +604,27 @@ function switchLang() {
 
 function applyLang() {
   const T = TR[lang];
-  document.getElementById('langSwitchTxt').textContent = T.switchLbl;
-  document.getElementById('lbl-badge').textContent    = T.badge;
-  document.getElementById('lbl-title').textContent    = T.title;
-  document.getElementById('lbl-sub').textContent      = T.sub;
-  document.getElementById('lbl-step1').textContent    = T.step1;
-  document.getElementById('lbl-step2').textContent    = T.step2;
-  document.getElementById('capitalInput').placeholder = T.placeholder;
-  document.getElementById('errMsg').textContent       = T.err;
-  document.getElementById('lbl-gobtn').textContent    = T.gobtn;
-  document.getElementById('lbl-loading').textContent  = T.loading;
-  document.getElementById('lbl-planhead').textContent = T.planhead;
-  document.getElementById('lbl-scap').textContent     = T.scap;
-  document.getElementById('lbl-ssteps').textContent   = T.ssteps;
-  document.getElementById('lbl-smul').textContent     = T.smul;
-  document.getElementById('lbl-srisk').textContent    = T.srisk;
-  document.getElementById('lbl-aistatus').textContent = T.aistatus;
-  document.getElementById('lbl-links').textContent    = T.links;
-  document.getElementById('lbl-login-title').textContent = T.loginTitle;
-  document.getElementById('lbl-login-sub').textContent   = T.loginSub;
-  document.getElementById('lbl-tg-title').textContent    = T.tgTitle;
-  document.getElementById('lbl-tg-sub').textContent      = T.tgSub;
+  document.getElementById('langSwitchTxt').textContent     = T.switchLbl;
+  document.getElementById('lbl-badge').textContent         = T.badge;
+  document.getElementById('lbl-title').textContent         = T.title;
+  document.getElementById('lbl-sub').textContent           = T.sub;
+  document.getElementById('lbl-step1').textContent         = T.step1;
+  document.getElementById('lbl-step2').textContent         = T.step2;
+  document.getElementById('capitalInput').placeholder      = T.placeholder;
+  document.getElementById('errMsg').textContent            = T.err;
+  document.getElementById('lbl-gobtn').textContent         = T.gobtn;
+  document.getElementById('lbl-loading').textContent       = T.loading;
+  document.getElementById('lbl-planhead').textContent      = T.planhead;
+  document.getElementById('lbl-scap').textContent          = T.scap;
+  document.getElementById('lbl-ssteps').textContent        = T.ssteps;
+  document.getElementById('lbl-smul').textContent          = T.smul;
+  document.getElementById('lbl-srisk').textContent         = T.srisk;
+  document.getElementById('lbl-aistatus').textContent      = T.aistatus;
+  document.getElementById('lbl-links').textContent         = T.links;
+  document.getElementById('lbl-login-title').textContent   = T.loginTitle;
+  document.getElementById('lbl-login-sub').textContent     = T.loginSub;
+  document.getElementById('lbl-tg-title').textContent      = T.tgTitle;
+  document.getElementById('lbl-tg-sub').textContent        = T.tgSub;
 }
 
 // ════════════════════════════════════════════
@@ -666,7 +661,6 @@ function checkReady() {
 
 // ════════════════════════════════════════════
 // CALCULATION  (Martingale ×2)
-// sum = base × (2^n − 1)  →  base = capital / (2^n − 1)
 // ════════════════════════════════════════════
 function calcSteps(capital, n) {
   const base = capital / (Math.pow(2, n) - 1);
@@ -733,26 +727,21 @@ async function calculate() {
   const steps = calcSteps(capital, n);
   const hasZeros = steps.some(s => s.amount === 0);
 
-  // Show result section
   const rs = document.getElementById('resultSection');
   rs.style.display = 'block';
 
-  // Render step rows
   renderRows(steps);
 
-  // Summary
   document.getElementById('sumCap').textContent   = Math.floor(capital).toLocaleString() + ' ৳';
   document.getElementById('sumSteps').textContent = n;
   document.getElementById('sumRisk').textContent  = steps[n-1].cumulative.toLocaleString() + ' ৳';
 
-  // UI state
   document.getElementById('goBtn').disabled = true;
   document.getElementById('aiLoading').classList.add('show');
   document.getElementById('aiTyping').style.display = 'block';
   document.getElementById('aiText').innerHTML = '';
   document.getElementById('lbl-aistatus').textContent = T.aistatus;
 
-  // Build prompt
   const stepList  = steps.map(s => `Step ${s.step}: ${s.amount}৳`).join(', ');
   const zeroExtra = hasZeros
     ? (lang === 'bn'
@@ -786,7 +775,6 @@ async function calculate() {
     displayAdvice(T.fallback);
   }
 
-  // Restore UI
   document.getElementById('aiLoading').classList.remove('show');
   document.getElementById('goBtn').disabled = false;
   document.getElementById('lbl-aistatus').textContent = TR[lang].aiReady;
