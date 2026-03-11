@@ -1,506 +1,654 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>WinGo Pro Signal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trading Money Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px;position:relative;overflow-x:hidden}
-body::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");z-index:0;opacity:.3}
-.container{max-width:900px;margin:0 auto;position:relative;z-index:1}
-.header{text-align:center;margin-bottom:30px;background:rgba(255,255,255,.95);padding:30px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;overflow:hidden}
-.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(255,255,255,.1),transparent);animation:shine 3s infinite}
-@keyframes shine{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-.logo{font-size:42px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800;margin-bottom:10px;letter-spacing:2px}
-.subtitle{color:#666;font-size:14px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
-.prediction-box{background:rgba(255,255,255,.95);border-radius:20px;padding:40px;margin-bottom:25px;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;overflow:hidden}
-.prediction-box::after{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#667eea,#764ba2,#f093fb);animation:loading 2s ease-in-out infinite}
-@keyframes loading{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
-.pred-section{margin-bottom:30px;padding:20px;background:rgba(255,255,255,.05);border-radius:15px}
-.pred-title{text-align:center;color:#764ba2;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:15px}
-.pred-result{text-align:center;font-size:56px;font-weight:900;margin-bottom:15px;text-transform:uppercase;letter-spacing:6px;animation:popIn .6s cubic-bezier(0.68,-0.55,0.265,1.55)}
-@keyframes popIn{0%{opacity:0;transform:scale(.3) rotate(-10deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
-.pred-big{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 4px 8px rgba(245,87,108,.3))}
-.pred-small{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 4px 8px rgba(79,172,254,.3))}
-.pred-number{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 4px 8px rgba(102,126,234,.3))}
-.pred-color{display:inline-flex;gap:10px;justify-content:center}
-.color-pred{width:50px;height:50px;border-radius:50%;border:3px solid white;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.confidence-info{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:20px;flex-wrap:wrap}
-.conf-badge{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:12px 30px;border-radius:50px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;box-shadow:0 10px 25px rgba(102,126,234,.4)}
-.pattern-badge{background:linear-gradient(135deg,#00f2fe 0%,#4facfe 100%);color:white;padding:12px 25px;border-radius:50px;font-weight:700;font-size:13px}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;margin-bottom:25px}
-.stat-card{background:rgba(255,255,255,.95);border-radius:15px;padding:25px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:all .3s ease;position:relative;overflow:hidden}
-.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#667eea,#764ba2)}
-.stat-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,.3)}
-.stat-label{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:600}
-.stat-value{font-size:36px;font-weight:900;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.stat-win{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.stat-loss{background:linear-gradient(135deg,#f5576c 0%,#f093fb 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.match-info{background:rgba(255,215,0,.1);border-radius:15px;padding:15px;margin-bottom:25px;border:2px solid #ffd700}
-.match-title{font-size:14px;font-weight:700;color:#764ba2;margin-bottom:10px;text-align:center}
-.match-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.match-item{background:linear-gradient(135deg,#fff9e6 0%,#ffe8a3 100%);padding:8px 15px;border-radius:20px;font-size:12px;font-weight:600;color:#333;border:2px solid #ffd700}
-.table-wrapper{background:rgba(255,255,255,.95);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-table{width:100%;border-collapse:collapse}
-thead{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
-th{padding:18px 12px;text-align:center;font-weight:700;color:white;font-size:13px;text-transform:uppercase;letter-spacing:1px}
-tbody tr{transition:all .3s ease;border-bottom:1px solid #f0f0f0}
-tbody tr:hover{background:linear-gradient(135deg,rgba(102,126,234,.1) 0%,rgba(118,75,162,.1) 100%);transform:scale(1.01)}
-tbody tr.match-row{background:linear-gradient(135deg,rgba(255,215,0,.15) 0%,rgba(255,215,0,.25) 100%);border-left:5px solid #ffd700}
-tbody tr.match-row:hover{background:linear-gradient(135deg,rgba(255,215,0,.25) 0%,rgba(255,215,0,.35) 100%)}
-td{padding:16px 12px;text-align:center;color:#333;font-size:13px;font-weight:600}
-.period-cell{font-family:'Courier New',monospace;font-size:12px;color:#666}
-.num-cell{font-size:28px;font-weight:900}
-.num-cell.matched{color:#ff6b00;text-shadow:0 2px 8px rgba(255,107,0,.4);font-size:32px}
-.size-badge{display:inline-block;padding:6px 16px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-.size-big{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);color:white}
-.size-small{background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);color:white}
-.color-dots{display:flex;justify-content:center;gap:6px}
-.dot{width:18px;height:18px;border-radius:50%;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.dot-red{background:#f5576c}
-.dot-green{background:#00f2fe}
-.dot-violet{background:#764ba2}
-.result-badge{padding:6px 16px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase}
-.result-win{background:#4facfe;color:white}
-.result-loss{background:#f5576c;color:white}
-.match-badge{background:#ffd700;color:#333;padding:4px 10px;border-radius:15px;font-size:10px;font-weight:700;margin-left:5px}
-.refresh-btn{position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;border:none;padding:18px 35px;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(102,126,234,.5);display:flex;align-items:center;gap:10px;transition:all .3s;z-index:1000;text-transform:uppercase;letter-spacing:1px}
-.refresh-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(102,126,234,.7)}
-.refresh-btn:active{transform:translateY(-1px)}
-.refresh-icon{font-size:20px;transition:transform .5s}
-.refresh-icon.spin{animation:rotate .5s linear}
-@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.time-display{text-align:center;margin-top:20px;padding:15px;background:rgba(255,255,255,.2);border-radius:15px;backdrop-filter:blur(10px)}
-.current-time{font-size:32px;font-weight:900;color:white;text-shadow:0 2px 10px rgba(0,0,0,.3);letter-spacing:2px}
-.loading{text-align:center;padding:20px;color:#764ba2;font-size:16px;font-weight:600}
-.data-count{text-align:center;color:white;font-size:13px;margin-top:10px;opacity:.8}
-@media (max-width:768px){
-.logo{font-size:32px}
-.pred-result{font-size:40px;letter-spacing:4px}
-.stats-grid{grid-template-columns:repeat(2,1fr)}
-.refresh-btn{bottom:20px;right:20px;padding:15px 25px;font-size:14px}
-th,td{padding:12px 8px;font-size:11px}
-.num-cell{font-size:22px}
+:root {
+  --bg: #05080c;
+  --bg2: #0a0e14;
+  --bg3: #111720;
+  --bg4: #181f2a;
+  --border: #1e2a38;
+  --border2: #2a3a50;
+  --gold: #f5c842;
+  --gold2: #e8a800;
+  --gold-dim: rgba(245,200,66,0.12);
+  --green: #2dff9e;
+  --green-dim: rgba(45,255,158,0.1);
+  --red: #ff4d6d;
+  --red-dim: rgba(255,77,109,0.1);
+  --blue: #4da6ff;
+  --teal: #00d4aa;
+  --text: #dce8f5;
+  --text2: #7a9bb5;
+  --text3: #3d5a75;
+  --ai: #a78bfa;
+  --ai2: #7c3aed;
+  --ai-dim: rgba(167,139,250,0.1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BG FX */
+.bg-fx {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 10%, rgba(245,200,66,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 90% 90%, rgba(77,166,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(167,139,250,0.03) 0%, transparent 70%);
+}
+.grid-fx {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(245,200,66,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,200,66,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.wrap { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; padding: 0 16px 80px; }
+
+/* ─── LANGUAGE SELECTOR ─── */
+#langScreen {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px 20px;
+  animation: fadeIn 0.5s ease;
+}
+.lang-logo {
+  font-size: 48px; margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px rgba(245,200,66,0.5));
+  animation: float 3s ease-in-out infinite;
+}
+.lang-title {
+  font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--gold), #fff, var(--gold2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  letter-spacing: -0.5px;
+}
+.lang-sub { color: var(--text2); font-size: 14px; margin-bottom: 44px; text-align: center; }
+.lang-btns { display: flex; gap: 16px; }
+.lang-btn {
+  width: 160px; padding: 22px 16px;
+  background: var(--bg3); border: 1.5px solid var(--border2);
+  border-radius: 16px; cursor: pointer; transition: all 0.3s;
+  text-align: center; position: relative; overflow: hidden;
+}
+.lang-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(245,200,66,0.04));
+  opacity: 0; transition: opacity 0.3s;
+}
+.lang-btn:hover::before { opacity: 1; }
+.lang-btn:hover {
+  border-color: var(--gold); transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(245,200,66,0.15);
+}
+.lang-btn-flag { font-size: 36px; margin-bottom: 10px; display: block; }
+.lang-btn-name { font-size: 18px; font-weight: 700; color: var(--text); display: block; }
+.lang-btn-sub { font-size: 12px; color: var(--text2); margin-top: 3px; display: block; }
+
+/* ─── MAIN APP ─── */
+#appScreen { display: none; padding-top: 28px; animation: fadeIn 0.5s ease; }
+
+/* HEADER */
+.app-header { text-align: center; padding-bottom: 24px; }
+.app-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--ai-dim); border: 1px solid rgba(167,139,250,0.3);
+  color: var(--ai); font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; padding: 5px 14px;
+  border-radius: 20px; margin-bottom: 14px; text-transform: uppercase;
+}
+.pulse-dot { width:6px; height:6px; border-radius:50%; background:var(--ai); animation:pulse 1.5s infinite; box-shadow:0 0 8px var(--ai); }
+.app-title {
+  font-size: 26px; font-weight: 800; letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, var(--gold2) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1.2; margin-bottom: 8px;
+}
+.app-sub { color: var(--text2); font-size: 13px; }
+
+/* LANG SWITCH */
+.lang-switch-btn {
+  position: fixed; top: 16px; right: 16px; z-index: 100;
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 6px 14px;
+  color: var(--text2); font-size: 12px; font-family: 'Syne', sans-serif;
+  cursor: pointer; transition: all 0.2s;
+}
+.lang-switch-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* CARD */
+.card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px; margin-bottom: 14px;
+  position: relative; overflow: hidden;
+  animation: slideUp 0.5s ease both;
+}
+.card-line {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.card-line.ai { background: linear-gradient(90deg, transparent, var(--ai), transparent); }
+.clabel {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 2px; color: var(--gold); text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.clabel-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold); flex-shrink:0; }
+.clabel.ai-lbl { color: var(--ai); }
+.clabel.ai-lbl .clabel-dot { background:var(--ai); box-shadow:0 0 8px var(--ai); }
+
+/* INPUT */
+.inp-wrap { position: relative; }
+.inp-sym {
+  position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+  color: var(--gold); font-size: 20px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace; pointer-events: none;
+}
+input[type=number] {
+  width: 100%; background: var(--bg2); border: 1.5px solid var(--border2);
+  border-radius: 12px; padding: 16px 16px 16px 40px;
+  color: var(--text); font-size: 26px; font-family: 'JetBrains Mono', monospace;
+  font-weight: 600; outline: none; transition: all 0.2s; -moz-appearance: textfield;
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type=number]:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,200,66,0.1);
+  background: var(--bg4);
+}
+input[type=number]::placeholder {
+  color: var(--text3); font-size: 13px; font-family: 'Syne', sans-serif; font-weight: 400;
+}
+.err-msg {
+  display: none; margin-top: 10px; padding: 10px 14px;
+  background: var(--red-dim); border: 1px solid rgba(255,77,109,0.25);
+  border-radius: 8px; color: var(--red);
+  font-size: 13px; font-family: 'JetBrains Mono', monospace;
+}
+.err-msg.show { display: block; animation: shake 0.3s ease; }
+
+/* STEP GRID */
+.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sbtn {
+  background: var(--bg2); border: 1.5px solid var(--border2);
+  border-radius: 12px; padding: 14px 6px; cursor: pointer;
+  transition: all 0.2s; text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+}
+.sbtn-num { display: block; font-size: 24px; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 3px; transition: color 0.2s; }
+.sbtn-lbl { font-size: 10px; color: var(--text2); letter-spacing: 1px; }
+.sbtn:hover { border-color: rgba(245,200,66,0.5); background: var(--gold-dim); }
+.sbtn:hover .sbtn-num { color: var(--gold); }
+.sbtn:hover .sbtn-lbl { color: var(--gold); }
+.sbtn.on { border-color: var(--gold); background: var(--gold-dim); box-shadow: 0 0 16px rgba(245,200,66,0.18); }
+.sbtn.on .sbtn-num { color: var(--gold); }
+.sbtn.on .sbtn-lbl { color: var(--gold); }
+
+/* CALC BTN */
+.go-btn {
+  width: 100%; padding: 18px;
+  background: linear-gradient(135deg, #4a1a8a, var(--ai2), #6d28d9);
+  background-size: 200%; border: none; border-radius: 13px;
+  color: #fff; font-size: 15px; font-weight: 700; font-family: 'Syne', sans-serif;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 4px; position: relative; overflow: hidden;
+}
+.go-btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.go-btn:hover::after { opacity: 1; }
+.go-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(124,58,237,0.5); background-position: right; }
+.go-btn:active { transform: translateY(0); }
+.go-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* STEP ROWS */
+#resultSection { display: none; }
+#resultSection.show { display: block; animation: slideUp 0.4s ease; }
+.step-row {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 18px; margin-bottom: 8px;
+  transition: all 0.25s; animation: slideIn 0.3s ease both;
+}
+.step-row:hover { border-color: var(--border2); background: var(--bg4); }
+.step-row.zero-row {
+  border-color: rgba(255,77,109,0.3); background: rgba(255,77,109,0.04);
+}
+.step-row.final { border-color: rgba(245,200,66,0.35); background: rgba(245,200,66,0.04); }
+.snum {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: var(--gold-dim); border: 1.5px solid rgba(245,200,66,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: var(--gold);
+}
+.snum.red-n { background: var(--red-dim); border-color: rgba(255,77,109,0.3); color: var(--red); }
+.snum.final-n { background: rgba(245,200,66,0.2); border-color: var(--gold); }
+.sinfo { flex: 1; min-width: 0; }
+.sinfo-top { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text2); letter-spacing: 1px; margin-bottom: 4px; }
+.sinfo-amt { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--green); line-height: 1; }
+.sinfo-amt.red-amt { color: var(--red); font-size: 13px; margin-top: 2px; font-weight: 400; }
+.sinfo-taka { font-size: 13px; color: var(--text2); margin-left: 3px; }
+.sright { text-align: right; flex-shrink: 0; }
+.sright-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: 1px; margin-bottom: 2px; }
+.sright-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text2); }
+
+/* SUMMARY BAR */
+.sum-bar {
+  display: flex; background: linear-gradient(135deg, rgba(245,200,66,0.07), rgba(245,200,66,0.03));
+  border: 1px solid rgba(245,200,66,0.2); border-radius: 12px;
+  padding: 18px; margin: 10px 0 14px; gap: 0;
+}
+.sum-item { flex: 1; text-align: center; }
+.sum-item+.sum-item { border-left: 1px solid rgba(245,200,66,0.12); }
+.sum-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text3); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+.sum-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--gold); }
+
+/* ─── AI ADVICE SECTION ─── */
+.ai-section {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; margin-top: 4px; animation: slideUp 0.5s ease both;
+}
+.ai-header {
+  background: linear-gradient(135deg, rgba(167,139,250,0.12), rgba(124,58,237,0.08));
+  border-bottom: 1px solid rgba(167,139,250,0.15);
+  padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+}
+.ai-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--ai2), #4f46e5);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(124,58,237,0.4);
+  animation: breathe 3s ease-in-out infinite;
+}
+.ai-name { font-weight: 700; font-size: 15px; color: var(--text); }
+.ai-status { font-size: 11px; color: var(--ai); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
+.ai-online { display: inline-block; width: 6px; height: 6px; background: var(--green); border-radius: 50%; margin-right: 5px; animation: pulse 1.5s infinite; box-shadow: 0 0 6px var(--green); }
+/* AI ADVICE BODY */
+.ai-advice-body { padding: 20px; }
+.ai-advice-text {
+  font-family: 'Tiro Bangla', serif;
+  font-size: 15px; line-height: 2; color: var(--text);
+}
+.ai-advice-text strong, .ai-advice-text b { color: var(--gold); }
+.ai-advice-text em { color: var(--green); font-style: normal; }
+/* TYPING INDICATOR */
+.typing-dots { display: flex; gap: 5px; align-items: center; padding: 4px 0; }
+.typing-dots span {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--ai);
+  animation: typingBounce 1.2s infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* LOADING OVERLAY */
+#aiLoading {
+  display: none; text-align: center; padding: 24px;
+}
+#aiLoading.show { display: block; animation: fadeIn 0.3s ease; }
+.ai-loading-inner {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--ai-dim); border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 40px; padding: 12px 22px;
+  color: var(--ai); font-family: 'JetBrains Mono', monospace; font-size: 12px;
+}
+
+/* DIVIDER */
+hr { border: none; border-top: 1px solid var(--border); margin: 10px 0 16px; }
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes slideUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideIn { from { opacity:0; transform:translateX(-12px); } to { opacity:1; transform:translateX(0); } }
+@keyframes msgIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+@keyframes breathe { 0%,100% { box-shadow:0 0 16px rgba(124,58,237,0.4); } 50% { box-shadow:0 0 28px rgba(124,58,237,0.7); } }
+@keyframes typingBounce { 0%,80%,100% { transform:translateY(0); opacity:0.4; } 40% { transform:translateY(-6px); opacity:1; } }
+@keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
+
+@media (max-width: 400px) {
+  .step-grid { grid-template-columns: repeat(3,1fr); }
+  .lang-btns { flex-direction: column; align-items: center; }
+  .lang-btn { width: 200px; }
+  .app-title { font-size: 21px; }
 }
 </style>
 </head>
 <body>
-<div class="container">
-<div class="header">
-<div class="logo">⚡ WINGO PRO SIGNAL</div>
-<div class="subtitle">Advanced Pattern Analyzer</div>
-<div class="data-count" id="dataCount">Loading data...</div>
+<div class="bg-fx"></div>
+<div class="grid-fx"></div>
+
+<!-- ══════════════ LANGUAGE SCREEN ══════════════ -->
+<div id="langScreen">
+  <div class="lang-logo">🤖</div>
+  <div class="lang-title">AI Trading Assistant</div>
+  <p class="lang-sub">Choose your language / আপনার ভাষা বেছে নিন</p>
+  <div class="lang-btns">
+    <button class="lang-btn" onclick="setLang('en')">
+      <span class="lang-btn-flag">🇬🇧</span>
+      <span class="lang-btn-name">English</span>
+      <span class="lang-btn-sub">All text in English</span>
+    </button>
+    <button class="lang-btn" onclick="setLang('bn')">
+      <span class="lang-btn-flag">🇧🇩</span>
+      <span class="lang-btn-name">বাংলা</span>
+      <span class="lang-btn-sub">সব লেখা বাংলায়</span>
+    </button>
+  </div>
 </div>
 
-<div class="prediction-box">
-<div class="pred-section">
-<div class="pred-title">🎯 Number Prediction</div>
-<div class="pred-result" id="predNumber"><div class="loading">Analyzing...</div></div>
-<div class="confidence-info">
-<div class="conf-badge" id="confNumBadge">Calculating...</div>
-<div class="pattern-badge" id="numMatchBadge" style="display:none">Matches: <span id="numMatches">0</span></div>
-</div>
-</div>
+<!-- ══════════════ APP SCREEN ══════════════ -->
+<button class="lang-switch-btn" id="langSwitchBtn" onclick="switchLang()" style="display:none">🌐 <span id="langSwitchTxt"></span></button>
 
-<div class="pred-section">
-<div class="pred-title">🎨 Color Prediction</div>
-<div class="pred-result pred-color" id="predColor"><div class="loading">Analyzing...</div></div>
-<div class="confidence-info">
-<div class="conf-badge" id="confColorBadge">Calculating...</div>
-<div class="pattern-badge" id="colorMatchBadge" style="display:none">Matches: <span id="colorMatches">0</span></div>
-</div>
-</div>
+<div class="wrap" id="appScreen">
 
-<div class="pred-section">
-<div class="pred-title">📏 Size Prediction</div>
-<div class="pred-result" id="predSize"><div class="loading">Analyzing...</div></div>
-<div class="confidence-info">
-<div class="conf-badge" id="confSizeBadge">Calculating...</div>
-</div>
-</div>
-</div>
+  <div class="app-header">
+    <div class="app-badge"><span class="pulse-dot"></span> <span data-en="AI POWERED" data-bn="এআই পাওয়ার্ড">AI POWERED</span></div>
+    <div class="app-title" data-en="Smart Money Management" data-bn="স্মার্ট মানি ম্যানেজমেন্ট">Smart Money Management</div>
+    <div class="app-sub" data-en="Martingale ×2 — Minimum profit recovery system" data-bn="মার্টিনগেল ×২ — অল্প লাভেই সব লস রিকভারি সিস্টেম">Martingale ×2 — Minimum profit recovery system</div>
+  </div>
 
-<div class="stats-grid">
-<div class="stat-card"><div class="stat-label">Total Win</div><div class="stat-value stat-win" id="winCount">0</div></div>
-<div class="stat-card"><div class="stat-label">Total Loss</div><div class="stat-value stat-loss" id="lossCountStat">0</div></div>
-<div class="stat-card"><div class="stat-label">Total Games</div><div class="stat-value" id="totalGames">0</div></div>
-<div class="stat-card"><div class="stat-label">Accuracy</div><div class="stat-value" id="accuracy">0%</div></div>
-</div>
+  <!-- Capital Card -->
+  <div class="card" style="animation-delay:0.1s">
+    <div class="card-line"></div>
+    <div class="clabel"><span class="clabel-dot"></span><span data-en="STEP 01 — YOUR CAPITAL" data-bn="ধাপ ০১ — আপনার মূলধন">STEP 01 — YOUR CAPITAL</span></div>
+    <div class="inp-wrap">
+      <span class="inp-sym">৳</span>
+      <input type="number" id="capitalInput" min="1"
+        data-en-ph="How much money do you want to trade with?"
+        data-bn-ph="আপনি কত টাকা দিয়ে ট্রেড করতে চান?" />
+    </div>
+    <div class="err-msg" id="errMsg" data-en="⚠ Please enter a valid amount" data-bn="⚠ সঠিক পরিমাণ লিখুন">⚠ Please enter a valid amount</div>
+  </div>
 
-<div id="numMatchInfo" style="display:none" class="match-info">
-<div class="match-title">🔢 Number Pattern Matches</div>
-<div class="match-list" id="numMatchList"></div>
-</div>
+  <!-- Steps Card -->
+  <div class="card" style="animation-delay:0.2s">
+    <div class="card-line"></div>
+    <div class="clabel"><span class="clabel-dot"></span><span data-en="STEP 02 — SELECT STEPS" data-bn="ধাপ ০২ — স্টেপ বেছে নিন">STEP 02 — SELECT STEPS</span></div>
+    <div class="step-grid" id="stepGrid"></div>
+  </div>
 
-<div id="colorMatchInfo" style="display:none" class="match-info">
-<div class="match-title">🎨 Color Pattern Matches</div>
-<div class="match-list" id="colorMatchList"></div>
-</div>
+  <button class="go-btn" id="goBtn" onclick="calculate()" disabled>
+    <span style="font-size:18px">🤖</span>
+    <span data-en="ANALYZE WITH AI" data-bn="এআই দিয়ে বিশ্লেষণ করুন">ANALYZE WITH AI</span>
+  </button>
 
-<div class="table-wrapper">
-<table>
-<thead><tr><th>Period</th><th>Number</th><th>Size</th><th>Color</th><th>Result</th></tr></thead>
-<tbody id="tableBody"><tr><td colspan="5" class="loading">Loading data...</td></tr></tbody>
-</table>
-</div>
+  <!-- Loading -->
+  <div id="aiLoading">
+    <div class="ai-loading-inner">
+      <span>🤖</span>
+      <span data-en="AI is calculating your plan..." data-bn="এআই আপনার প্ল্যান তৈরি করছে...">AI is calculating your plan...</span>
+    </div>
+  </div>
 
-<div class="time-display"><div class="current-time" id="currentTime">00:00:00</div></div>
-</div>
+  <!-- Results -->
+  <div id="resultSection">
+    <div class="card" style="margin-top:16px; animation-delay:0s">
+      <div class="card-line ai"></div>
+      <div class="clabel ai-lbl">
+        <span class="clabel-dot"></span>
+        <span data-en="YOUR AI TRADE PLAN" data-bn="আপনার এআই ট্রেড প্ল্যান">YOUR AI TRADE PLAN</span>
+      </div>
+      <div id="stepsContainer"></div>
+      <hr>
+      <div class="sum-bar">
+        <div class="sum-item">
+          <div class="sum-lbl" data-en="CAPITAL" data-bn="মূলধন">CAPITAL</div>
+          <div class="sum-val" id="sumCap">—</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-lbl" data-en="STEPS" data-bn="স্টেপ">STEPS</div>
+          <div class="sum-val" id="sumSteps">—</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-lbl" data-en="MULTIPLY" data-bn="গুণক">MULTIPLY</div>
+          <div class="sum-val">×2</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-lbl" data-en="MAX RISK" data-bn="সর্বোচ্চ ঝুঁকি">MAX RISK</div>
+          <div class="sum-val" id="sumRisk">—</div>
+        </div>
+      </div>
+    </div>
 
-<button class="refresh-btn" onclick="refreshData()"><span class="refresh-icon" id="refreshIcon">↻</span><span>Refresh</span></button>
+    <!-- AI ADVICE -->
+    <div class="ai-section">
+      <div class="ai-header">
+        <div class="ai-avatar">🤖</div>
+        <div>
+          <div class="ai-name">TradeBot AI</div>
+          <div class="ai-status"><span class="ai-online"></span><span data-en="Analyzing your plan..." data-bn="আপনার প্ল্যান বিশ্লেষণ করছে...">Analyzing your plan...</span></div>
+        </div>
+      </div>
+      <div class="ai-advice-body">
+        <div id="aiTyping" style="display:none"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+        <div class="ai-advice-text" id="aiAdviceText"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 <script>
-const API='https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json';
-let predHistory=[];
-let currentPred=null;
-let lastPeriod=null;
-let allPeriods=[];
-let numMatches=[];
-let colorMatches=[];
+// ══════════════════════════════════════
+// LANGUAGE SYSTEM
+// ══════════════════════════════════════
+let lang = 'en';
 
-function getSize(n){return parseInt(n)>=5?'Big':'Small'}
-function getMainColor(n){
-const num=parseInt(n);
-if(num===0||num===5)return'violet';
-return num%2===0?'red':'green';
-}
-function getColors(n){
-const num=parseInt(n);
-if(num===0)return['red','violet'];
-if(num===5)return['green','violet'];
-return num%2===0?['red']:['green'];
+function setLang(l) {
+  lang = l;
+  document.getElementById('langScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+  document.getElementById('langSwitchBtn').style.display = 'block';
+  document.getElementById('langSwitchTxt').textContent = l === 'en' ? 'বাংলা' : 'English';
+  applyLang();
+  buildStepBtns();
 }
 
-let periodsStorage=[];
-
-function savePeriods(data){periodsStorage=data}
-function loadSavedPeriods(){return periodsStorage}
-
-// Find matches by number pattern (last 3 numbers)
-function findNumberMatches(last3){
-if(last3.length<3)return[];
-const n1=last3[0].num;
-const n2=last3[1].num;
-const n3=last3[2].num;
-const matches=[];
-
-for(let i=3;i<allPeriods.length-1;i++){
-const h1=allPeriods[i].num;
-const h2=allPeriods[i-1].num;
-const h3=allPeriods[i-2].num;
-
-if(h1===n1&&h2===n2&&h3===n3){
-const nextNum=allPeriods[i-3].num;
-matches.push({
-period:allPeriods[i].period,
-index:i,
-next:nextNum,
-positions:[i,i-1,i-2]
-});
-}
-}
-return matches;
+function switchLang() {
+  lang = lang === 'en' ? 'bn' : 'en';
+  document.getElementById('langSwitchTxt').textContent = lang === 'en' ? 'বাংলা' : 'English';
+  applyLang();
 }
 
-// Find matches by color pattern (last 3 colors - red/green only)
-function findColorMatches(last3){
-if(last3.length<3)return[];
-const c1=getMainColor(last3[0].num);
-const c2=getMainColor(last3[1].num);
-const c3=getMainColor(last3[2].num);
-const matches=[];
+function t(en, bn) { return lang === 'en' ? en : bn; }
 
-for(let i=3;i<allPeriods.length-1;i++){
-const h1=getMainColor(allPeriods[i].num);
-const h2=getMainColor(allPeriods[i-1].num);
-const h3=getMainColor(allPeriods[i-2].num);
-
-if(h1===c1&&h2===c2&&h3===c3){
-const nextColor=getMainColor(allPeriods[i-3].num);
-matches.push({
-period:allPeriods[i].period,
-index:i,
-next:nextColor,
-positions:[i,i-1,i-2]
-});
-}
-}
-return matches;
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = lang === 'en' ? el.dataset.en : el.dataset.bn;
+  });
+  document.querySelectorAll('[data-en-ph]').forEach(el => {
+    el.placeholder = lang === 'en' ? el.dataset.enPh : el.dataset.bnPh;
+  });
+  document.querySelectorAll('.sbtn-lbl').forEach(el => {
+    el.textContent = lang === 'en' ? 'STEP' : 'স্টেপ';
+  });
 }
 
-async function loadData(){
-try{
-const res=await fetch(`${API}?ts=${Date.now()}`);
-const data=await res.json();
-let gameList=[];
-if(data&&data.data&&data.data.list)gameList=data.data.list;
-else if(data&&data.list)gameList=data.list;
-else if(Array.isArray(data))gameList=data;
-if(gameList.length===0){
-document.getElementById('tableBody').innerHTML='<tr><td colspan="5" class="loading">No data</td></tr>';
-return;
-}
-const processed=gameList.map(item=>({
-period:String(item.issue||item.period||item.issueNo||item.periodId||item.issueNumber||''),
-num:String(item.result||item.number||item.num||item.openResult||'0')
-}));
+// ══════════════════════════════════════
+// STEP BUTTONS
+// ══════════════════════════════════════
+let selSteps = null;
 
-const savedData=loadSavedPeriods();
-if(savedData.length>0){
-allPeriods=[...savedData];
+function buildStepBtns() {
+  const grid = document.getElementById('stepGrid');
+  grid.innerHTML = '';
+  for (let i = 3; i <= 9; i++) {
+    const b = document.createElement('button');
+    b.className = 'sbtn';
+    b.id = 'sb' + i;
+    b.innerHTML = `<span class="sbtn-num">${i}</span><span class="sbtn-lbl">${t('STEP','স্টেপ')}</span>`;
+    b.onclick = () => selectStep(i);
+    grid.appendChild(b);
+  }
 }
 
-const newPeriods=[];
-processed.forEach(item=>{
-const exists=allPeriods.find(p=>p.period===item.period);
-if(!exists){
-newPeriods.push(item);
-}
-});
-
-if(newPeriods.length>0){
-allPeriods=[...newPeriods,...allPeriods];
+function selectStep(n) {
+  selSteps = n;
+  document.querySelectorAll('.sbtn').forEach(b => b.classList.remove('on'));
+  document.getElementById('sb' + n)?.classList.add('on');
+  checkReady();
 }
 
-if(allPeriods.length>300){
-allPeriods=allPeriods.slice(0,300);
+document.getElementById('capitalInput').addEventListener('input', checkReady);
+
+function checkReady() {
+  const v = parseFloat(document.getElementById('capitalInput').value);
+  document.getElementById('goBtn').disabled = !(v > 0 && selSteps);
+  document.getElementById('errMsg').classList.remove('show');
 }
 
-savePeriods(allPeriods);
-document.getElementById('dataCount').textContent=`Total Periods Stored: ${allPeriods.length}/300`;
-
-const last3=allPeriods.slice(0,3);
-
-// Find number and color matches
-numMatches=findNumberMatches(last3);
-colorMatches=findColorMatches(last3);
-
-// Display number matches
-const numMatchInfo=document.getElementById('numMatchInfo');
-const numMatchList=document.getElementById('numMatchList');
-if(numMatches.length>0){
-numMatchInfo.style.display='block';
-numMatchList.innerHTML='';
-numMatches.forEach((match,idx)=>{
-const div=document.createElement('div');
-div.className='match-item';
-div.innerHTML=`#${idx+1}: Period ...${match.period.slice(-6)} → Next: <strong>${match.next}</strong>`;
-numMatchList.appendChild(div);
-});
-}else{
-numMatchInfo.style.display='none';
+// ══════════════════════════════════════
+// MARTINGALE CALCULATION (×2)
+// ══════════════════════════════════════
+function calcSteps(capital, n) {
+  // sum of 2^0 + 2^1 + ... + 2^(n-1) = 2^n - 1
+  const base = capital / (Math.pow(2, n) - 1);
+  const steps = [];
+  let cum = 0;
+  for (let i = 0; i < n; i++) {
+    const raw = base * Math.pow(2, i);
+    const amt = Math.floor(raw);
+    cum += raw;
+    steps.push({ step: i + 1, amount: amt, cumulative: Math.floor(cum) });
+  }
+  return steps;
 }
 
-// Display color matches
-const colorMatchInfo=document.getElementById('colorMatchInfo');
-const colorMatchList=document.getElementById('colorMatchList');
-if(colorMatches.length>0){
-colorMatchInfo.style.display='block';
-colorMatchList.innerHTML='';
-colorMatches.forEach((match,idx)=>{
-const div=document.createElement('div');
-div.className='match-item';
-div.innerHTML=`#${idx+1}: Period ...${match.period.slice(-6)} → Next: <strong>${match.next}</strong>`;
-colorMatchList.appendChild(div);
-});
-}else{
-colorMatchInfo.style.display='none';
+// ══════════════════════════════════════
+// RENDER STEP ROWS
+// ══════════════════════════════════════
+function renderRows(steps) {
+  const c = document.getElementById('stepsContainer');
+  c.innerHTML = '';
+  steps.forEach((s, i) => {
+    const isLast = i === steps.length - 1;
+    const isZero = s.amount === 0;
+    const row = document.createElement('div');
+    row.className = 'step-row' + (isZero ? ' zero-row' : isLast ? ' final' : '');
+    row.style.animationDelay = (i * 0.07) + 's';
+
+    const prevNote = i === 0
+      ? t('First trade', 'প্রথম ট্রেড')
+      : t(`Recover ${i} previous loss`, `আগের ${i}টি লস রিকভার`);
+
+    let amtHtml;
+    if (isZero) {
+      amtHtml = `<div class="sinfo-amt red-amt">⚠ ${t('Balance too low for this step', 'এই স্টেপের জন্য ব্যালেন্স খুব কম')}</div>`;
+    } else {
+      amtHtml = `<div><span class="sinfo-amt">${s.amount.toLocaleString()}</span><span class="sinfo-taka">৳</span></div>`;
+    }
+
+    row.innerHTML =
+      `<div class="snum${isZero?' red-n':isLast?' final-n':''}">${s.step}</div>` +
+      `<div class="sinfo">
+        <div class="sinfo-top">${t('STEP','STEP')} ${s.step} · ${prevNote}</div>
+        ${amtHtml}
+      </div>` +
+      `<div class="sright">
+        <div class="sright-lbl">${t('TOTAL RISK','মোট ঝুঁকি')}</div>
+        <div class="sright-val">${s.cumulative.toLocaleString()} ৳</div>
+      </div>`;
+    c.appendChild(row);
+  });
 }
 
-// Current period tracking
-const currentPeriod=allPeriods[0].period;
-const currentNum=allPeriods[0].num;
-const currentSize=getSize(currentNum);
-const currentColor=getMainColor(currentNum);
+// ══════════════════════════════════════
+// CALCULATE + AI ADVICE
+// ══════════════════════════════════════
+async function calculate() {
+  const capital = parseFloat(document.getElementById('capitalInput').value);
+  if (!capital || capital <= 0 || !selSteps) {
+    document.getElementById('errMsg').classList.add('show'); return;
+  }
+  const n = selSteps;
+  const steps = calcSteps(capital, n);
 
-if(lastPeriod&&lastPeriod!==currentPeriod){
-if(currentPred){
-const numCorrect=currentPred.number===currentNum;
-const colorCorrect=currentPred.color===currentColor;
-const sizeCorrect=currentPred.size===currentSize;
-const isCorrect=numCorrect||colorCorrect||sizeCorrect;
-predHistory.unshift({
-period:currentPeriod,
-predicted:{num:currentPred.number,color:currentPred.color,size:currentPred.size},
-actual:{num:currentNum,color:currentColor,size:currentSize},
-result:isCorrect?'Win':'Loss',
-number:currentNum
-});
-if(predHistory.length>300)predHistory=predHistory.slice(0,300);
-}
-}
-lastPeriod=currentPeriod;
+  renderRows(steps);
 
-// Make predictions
-let predNum='?';
-let predColor='?';
-let predSize='Big';
-let numConf=50;
-let colorConf=50;
-let sizeConf=50;
+  const hasZeros = steps.some(s => s.amount === 0);
+  document.getElementById('sumCap').textContent = Math.floor(capital).toLocaleString() + ' ৳';
+  document.getElementById('sumSteps').textContent = n;
+  document.getElementById('sumRisk').textContent = steps[n - 1].cumulative.toLocaleString() + ' ৳';
 
-// Number prediction
-if(numMatches.length>0){
-const numCount={};
-numMatches.forEach(m=>{
-numCount[m.next]=(numCount[m.next]||0)+1;
-});
-const sorted=Object.entries(numCount).sort((a,b)=>b[1]-a[1]);
-predNum=sorted[0][0];
-numConf=Math.min(98,60+Math.round((sorted[0][1]/numMatches.length)*40));
-}
+  document.getElementById('resultSection').style.display = 'block';
+  document.getElementById('aiLoading').classList.add('show');
+  document.getElementById('goBtn').disabled = true;
 
-// Color prediction
-if(colorMatches.length>0){
-const colorCount={};
-colorMatches.forEach(m=>{
-colorCount[m.next]=(colorCount[m.next]||0)+1;
-});
-const sorted=Object.entries(colorCount).sort((a,b)=>b[1]-a[1]);
-predColor=sorted[0][0];
-colorConf=Math.min(98,60+Math.round((sorted[0][1]/colorMatches.length)*40));
-}
+  // Show typing
+  document.getElementById('aiTyping').style.display = 'block';
+  document.getElementById('aiAdviceText').innerHTML = '';
 
-// Size prediction (Big/Small count from last 10)
-const last10=allPeriods.slice(0,10);
-let bigC=0,smallC=0;
-last10.forEach(d=>{
-const s=getSize(d.num);
-if(s==='Big')bigC++;
-else smallC++;
-});
-predSize=bigC>smallC?'Big':'Small';
-const diff=Math.abs(bigC-smallC);
-sizeConf=diff>=7?85:diff>=5?75:65;
+  const stepList = steps.map(s => `Step ${s.step}: ${s.amount}৳`).join(', ');
 
-currentPred={number:predNum,color:predColor,size:predSize};
+  const zeroNote = hasZeros ? (lang === 'bn'
+    ? `⚠️ গুরুত্বপূর্ণ: কিছু স্টেপে ০ টাকা এসেছে কারণ ব্যালেন্স খুব কম। অবশ্যই বলো যে আরো বেশি টাকা নিয়ে ট্রেড করতে।`
+    : `⚠️ Important: Some steps show 0৳ because the balance is too low. Clearly tell the user to use a larger capital amount.`) : '';
 
-// Update UI
-document.getElementById('predNumber').innerHTML=`<span class="pred-number">${predNum}</span>`;
-document.getElementById('confNumBadge').textContent=`Confidence: ${numConf}%`;
-document.getElementById('numMatchBadge').style.display=numMatches.length>0?'block':'none';
-document.getElementById('numMatches').textContent=numMatches.length;
+  const sysPrompt = lang === 'bn'
+    ? `তুমি একজন বন্ধুর মতো, উষ্ণ ও আন্তরিক AI ট্রেডিং অ্যাসিস্ট্যান্ট। সহজ বাংলায় বলো, ইমোজি ব্যবহার করো। বন্ধুর মতো পরামর্শ দাও, কঠিন ভাষা ব্যবহার করো না।`
+    : `You are a warm, friendly AI trading assistant. Speak simply, use emojis. Give advice like a genuine friend — not formal, not robotic.`;
 
-const predColorEl=document.getElementById('predColor');
-if(predColor!=='?'){
-predColorEl.innerHTML=`<div class="color-pred" style="background:${predColor==='red'?'#f5576c':predColor==='green'?'#00f2fe':'#764ba2'}"></div>`;
-}else{
-predColorEl.innerHTML='<div class="loading">Analyzing...</div>';
-}
-document.getElementById('confColorBadge').textContent=`Confidence: ${colorConf}%`;
-document.getElementById('colorMatchBadge').style.display=colorMatches.length>0?'block':'none';
-document.getElementById('colorMatches').textContent=colorMatches.length;
+  const userMsg = lang === 'bn'
+    ? `আমার মোট টাকা ${Math.floor(capital)}৳। ${n} স্টেপ। মার্টিনগেল ×২ প্ল্যান: ${stepList}। ${zeroNote}
+এই প্ল্যান নিয়ে ৩-৪টি পয়েন্টে বলো: কীভাবে কাজ করে, কেন ভালো, সতর্কতা, এবং একটি টিপস। ইমোজি দিয়ে সুন্দরভাবে বলো।`
+    : `My capital is ${Math.floor(capital)}৳. ${n} steps. Martingale ×2 plan: ${stepList}. ${zeroNote}
+In 3-4 bullet points: how it works, why ×2 is smart, which step to be careful about, one key tip. Use emojis, keep it friendly.`;
 
-document.getElementById('predSize').innerHTML=`<span class="pred-${predSize.toLowerCase()}">${predSize}</span>`;
-document.getElementById('confSizeBadge').textContent=`Confidence: ${sizeConf}%`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: sysPrompt,
+        messages: [{ role: 'user', content: userMsg }]
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(c => c.text || '').join('') || fallback();
+    showAdvice(reply);
+  } catch (e) {
+    showAdvice(fallback());
+  }
 
-// Update stats
-let winC=0,lossC=0;
-predHistory.forEach(h=>{
-if(h.result==='Win')winC++;
-else if(h.result==='Loss')lossC++;
-});
-const totalG=winC+lossC;
-const accRate=totalG>0?Math.round((winC/totalG)*100):0;
-document.getElementById('winCount').textContent=winC;
-document.getElementById('lossCountStat').textContent=lossC;
-document.getElementById('totalGames').textContent=totalG;
-document.getElementById('accuracy').textContent=accRate+'%';
-
-// Update table
-const tbody=document.getElementById('tableBody');
-tbody.innerHTML='';
-
-const matchedPeriods=new Set();
-numMatches.forEach(match=>{
-match.positions.forEach(pos=>{
-if(allPeriods[pos]){
-matchedPeriods.add(allPeriods[pos].period);
-}
-});
-});
-colorMatches.forEach(match=>{
-match.positions.forEach(pos=>{
-if(allPeriods[pos]){
-matchedPeriods.add(allPeriods[pos].period);
-}
-});
-});
-
-allPeriods.slice(0,50).forEach(item=>{
-const num=item.num;
-const size=getSize(num);
-const colors=getColors(parseInt(num));
-const matchedHist=predHistory.find(h=>String(h.period)===item.period);
-const isMatched=matchedPeriods.has(item.period);
-const tr=document.createElement('tr');
-if(isMatched)tr.className='match-row';
-
-const tdPeriod=document.createElement('td');
-tdPeriod.className='period-cell';
-tdPeriod.textContent=item.period.slice(-6);
-if(isMatched){
-const badge=document.createElement('span');
-badge.className='match-badge';
-badge.textContent='★';
-tdPeriod.appendChild(badge);
+  document.getElementById('aiTyping').style.display = 'none';
+  document.getElementById('aiLoading').classList.remove('show');
+  document.getElementById('goBtn').disabled = false;
+  setTimeout(() => document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
 }
 
-const tdNum=document.createElement('td');
-tdNum.className='num-cell'+(isMatched?' matched':'');
-tdNum.textContent=num;
-
-const tdSize=document.createElement('td');
-tdSize.innerHTML=`<span class="size-badge size-${size.toLowerCase()}">${size}</span>`;
-
-const tdColor=document.createElement('td');
-tdColor.className='color-dots';
-colors.forEach(c=>{
-const dot=document.createElement('span');
-dot.className=`dot dot-${c}`;
-tdColor.appendChild(dot);
-});
-
-const tdResult=document.createElement('td');
-if(matchedHist){
-tdResult.innerHTML=matchedHist.result==='Win'?'<span class="result-badge result-win">✓ WIN</span>':'<span class="result-badge result-loss">✗ LOSS</span>';
-}else{
-tdResult.textContent='-';
+function fallback() {
+  return lang === 'bn'
+    ? '🤝 আপনার প্ল্যান দেখলাম!\n\n✅ মার্টিনগেল ×২ সিস্টেমে যেকোনো স্টেপ জিতলেই আগের সব লস ফিরে আসে।\n\n⚠️ শেষ স্টেপে সবচেয়ে সতর্ক থাকুন — এখানে সব থাকে।\n\n💡 ঠান্ডা মাথায় ট্রেড করুন, তাড়াহুড়ো করবেন না। 💪'
+    : '🤝 Checked your plan!\n\n✅ With Martingale ×2, any winning step recovers all previous losses.\n\n⚠️ Be most careful at the final step — everything depends on it.\n\n💡 Trade with a calm head, never rush. 💪';
 }
 
-tr.appendChild(tdPeriod);
-tr.appendChild(tdNum);
-tr.appendChild(tdSize);
-tr.appendChild(tdColor);
-tr.appendChild(tdResult);
-tbody.appendChild(tr);
-});
-}catch(err){
-console.error('Error:',err);
-document.getElementById('tableBody').innerHTML='<tr><td colspan="5" class="loading">Error loading data</td></tr>';
+function showAdvice(text) {
+  document.getElementById('aiTyping').style.display = 'none';
+  const formatted = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+  document.getElementById('aiAdviceText').innerHTML = formatted;
 }
-}
-
-function updateTime(){
-const now=new Date();
-const h=String(now.getHours()).padStart(2,'0');
-const m=String(now.getMinutes()).padStart(2,'0');
-const s=String(now.getSeconds()).padStart(2,'0');
-document.getElementById('currentTime').textContent=`${h}:${m}:${s}`;
-if(s==='00'||s==='30')setTimeout(loadData,1000);
-}
-
-function refreshData(){
-const icon=document.getElementById('refreshIcon');
-icon.classList.add('spin');
-setTimeout(()=>icon.classList.remove('spin'),500);
-loadData();
-}
-
-loadData();
-setInterval(updateTime,1000);
-updateTime();
 </script>
 </body>
 </html>
